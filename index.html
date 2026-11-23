@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Fretboard & Interval Trainer</title>
+<style>
+  :root {
+    --bg: #0f131a;
+    --surface: #171d27;
+    --surface-2: #1f2735;
+    --border: #2c374b;
+    --text: #e6ebf5;
+    --text-muted: #8b98b0;
+    --accent: #e09f5a;
+    --wood-1: #2a1d15;
+    --wood-2: #22160f;
+    --fret-wire: #8c96a6;
+    --nut: #f3efe6;
+    --inlay: rgba(243, 239, 230, 0.14);
+    --danger: #ef4444;
+
+    /* Interval Colors */
+    --c-1: #ef4444;
+    --c-b2: #f97316;
+    --c-2: #f59e0b;
+    --c-b3: #eab308;
+    --c-3: #22c55e;
+    --c-4: #10b981;
+    --c-b5: #06b6d4;
+    --c-5: #3b82f6;
+    --c-b6: #6366f1;
+    --c-6: #8b5cf6;
+    --c-b7: #d946ef;
+    --c-7: #ec4899;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand h1 {
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  .lang-select {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Controls Bar */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .control-group label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  select, button {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  select:hover, button:hover {
+    border-color: #4b5d7e;
+  }
+
+  button.primary {
+    background: var(--accent);
+    color: #11151c;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+
+  button.primary:hover {
+    background: #ebb06e;
+  }
+
+  .segmented {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .segmented button {
+    flex: 1;
+    border: none;
+    border-radius: 0;
+    padding: 7px 6px;
+    font-size: 0.82rem;
+    background: var(--surface-2);
+  }
+
+  .segmented button.active {
+    background: var(--accent);
+    color: #11151c;
+    font-weight: 700;
+  }
+
+  /* String Quick Filter Bar */
+  .string-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .string-filter-info {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+  }
+
+  .string-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .string-pill {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    border-radius: 999px;
+    font-weight: 600;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  .string-pill.active {
+    background: rgba(224, 159, 90, 0.18);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .string-pill.excluded {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    opacity: 0.75;
+  }
+
+  /* Fretboard Container */
+  .fretboard-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .fretboard {
+    min-width: 780px;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+  }
+
+  .fret-numbers {
+    display: grid;
+    margin-bottom: 6px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .neck-body {
+    background: linear-gradient(180deg, var(--wood-1) 0%, var(--wood-2) 100%);
+    border-radius: 6px;
+    border: 1px solid #3d2a1e;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .string-row {
+    display: grid;
+    align-items: center;
+    position: relative;
+    height: 38px;
+  }
+
+  /* Colonne à gauche du sillet (avant frette 0) */
+  .string-header {
+    height: 100%;
+    background: var(--surface-2);
+    border-right: 5px solid var(--nut);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7px;
+    cursor: pointer;
+    z-index: 4;
+    transition: background 0.15s;
+  }
+
+  .string-header:hover {
+    background: #273142;
+  }
+
+  .string-name {
+    font-weight: 700;
+    font-size: 0.84rem;
+    color: var(--text);
+  }
+
+  .string-header.excluded .string-name {
+    color: var(--text-muted);
+  }
+
+  .string-status-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .string-header.active .string-status-icon {
+    background: rgba(34, 197, 94, 0.16);
+    color: #4ade80;
+  }
+
+  .string-header.excluded .string-status-icon {
+    background: rgba(239, 68, 68, 0.22);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+  }
+
+  /* Cases de frettes - JAMAIS grisées */
+  .fret-cell {
+    height: 100%;
+    border-right: 2px solid var(--fret-wire);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .fret-cell.open-fret {
+    background: rgba(0, 0, 0, 0.22);
+    border-right: 2px solid var(--fret-wire);
+  }
+
+  /* Corde métallique visuelle */
+  .string-wire {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, #d8dee9 0%, #7d8796 100%);
+    pointer-events: none;
+    z-index: 1;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.6);
+  }
+
+  /* Repères de touche (Inlays) */
+  .inlay-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--inlay);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Pastilles de notes - restent 100% visibles même si la corde est exclue du filtre */
+  .note-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+    z-index: 3;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    transition: transform 0.1s ease;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .fret-cell:hover .note-dot {
+    transform: scale(1.13);
+  }
+
+  .note-dot.ghost {
+    opacity: 0.22 !important;
+    background: #475569;
+    box-shadow: none;
+    font-weight: 600;
+  }
+
+  .fret-cell:hover .note-dot.ghost {
+    opacity: 0.75 !important;
+  }
+
+  .note-dot.quiz-target {
+    background: #f59e0b !important;
+    color: #0f131a;
+    text-shadow: none;
+    animation: pulse 1.2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+    70% { transform: scale(1.12); box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+  }
+
+  /* Legend & Panels */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 0.76rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface-2);
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  .legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .panels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .card h2 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+
+  .formula-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 12px 0;
+  }
+
+  .formula-badge {
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .quiz-options button {
+    padding: 10px 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .quiz-feedback {
+    margin-top: 10px;
+    font-weight: 700;
+    min-height: 22px;
+    font-size: 0.9rem;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 14px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .stats-row strong {
+    color: var(--text);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <!-- Mini icône SVG fidèle de tête de Fender Stratocaster -->
+    <svg viewBox="0 0 120 44" width="58" height="22" aria-hidden="true">
+      <rect x="2" y="16" width="18" height="12" rx="1.5" fill="#4a2e1b"/>
+      <rect x="20" y="15" width="2.5" height="14" fill="#f3efe6"/>
+      <path d="M 22.5 15 C 36 15, 48 6, 68 6 C 85 6, 100 9, 108 15 C 113 19, 112 28, 105 30 C 92 33, 58 30, 22.5 29 Z"
+            fill="#d89b5c" stroke="#111" stroke-width="1.2"/>
+      <circle cx="36" cy="11" r="2" fill="#f3efe6"/>
+      <circle cx="48" cy="8.5" r="2" fill="#f3efe6"/>
+      <circle cx="60" cy="7.5" r="2" fill="#f3efe6"/>
+      <circle cx="72" cy="7.5" r="2" fill="#f3efe6"/>
+      <circle cx="84" cy="8.5" r="2" fill="#f3efe6"/>
+      <circle cx="96" cy="11" r="2" fill="#f3efe6"/>
+    </svg>
+    <h1 id="ui-title">Entraîneur Manche & Intervalles</h1>
+  </div>
+
+  <select id="lang-select" class="lang-select" aria-label="Language">
+    <option value="fr">FR — Français</option>
+    <option value="en">EN — English</option>
+    <option value="de">DE — Deutsch</option>
+    <option value="es">ES — Español</option>
+    <option value="pt">PT — Português</option>
+  </select>
+</header>
+
+<main>
+  <!-- Barre de contrôles principaux -->
+  <section class="controls-grid">
+    <div class="control-group">
+      <label id="lbl-root">Tonique (Root)</label>
+      <select id="root-select"></select>
+    </div>
+
+    <div class="control-group">
+      <label id="lbl-pattern">Gamme / Accord</label>
+      <select id="pattern-select"></select>
+    </div>
+
+    <div class="control-group">
+      <label id="lbl-display">Affichage</label>
+      <div class="segmented" id="display-mode">
+        <button type="button" data-val="intervals" class="active" id="btn-mode-int">Intervalles</button>
+        <button type="button" data-val="notes" id="btn-mode-note">Notes</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label id="lbl-accidental">Altérations</label>
+      <div class="segmented" id="accidental-mode">
+        <button type="button" data-val="sharp" class="active"># Dièses</button>
+        <button type="button" data-val="flat">♭ Bémols</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label id="lbl-frets">Nombre de frettes</label>
+      <select id="fret-count">
+        <option value="12">12</option>
+        <option value="15" selected>15</option>
+        <option value="21">21</option>
+        <option value="24">24</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label id="lbl-audio">Audio</label>
+      <button type="button" class="primary" id="btn-strum">▶ Égrainer (cordes actives)</button>
+    </div>
+  </section>
+
+  <!-- Filtre de cordes avec indicateur avant la frette 0 -->
+  <section class="string-filter-bar">
+    <div class="string-filter-info" id="string-filter-hint">
+      Cliquez sur une corde (à gauche du sillet ou ci-contre) pour l'inclure/exclure du quiz et du jeu sans griser le manche :
+    </div>
+    <div class="string-pills" id="string-pills"></div>
+  </section>
+
+  <!-- Manche de guitare -->
+  <section class="fretboard-wrapper">
+    <div class="fretboard" id="fretboard"></div>
+    <div class="legend" id="interval-legend"></div>
+  </section>
+
+  <!-- Panneaux Dictionnaire & Quiz -->
+  <section class="panels-grid">
+    <div class="card">
+      <h2 id="dict-title">Structure & Formule</h2>
+      <div id="dict-name" style="font-weight:700; font-size:1.05rem;"></div>
+      <div class="formula-badges" id="dict-badges"></div>
+      <p id="dict-desc" style="font-size:0.88rem; color:var(--text-muted); margin:0;"></p>
+    </div>
+
+    <div class="card">
+      <h2 id="quiz-title">Quiz Manche & Oreille</h2>
+      <div class="stats-row">
+        <span><span id="lbl-score">Score</span> : <strong id="quiz-score">0</strong></span>
+        <span><span id="lbl-streak">Série</span> : <strong id="quiz-streak">0</strong></span>
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <button type="button" class="primary" id="btn-new-q">Nouvelle question</button>
+        <button type="button" id="btn-replay-q">🔊 Réécouter</button>
+      </div>
+      <div id="quiz-prompt" style="font-size:0.9rem; font-weight:600;"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const I18N = {
+  fr: {
+    title: "Entraîneur Manche & Intervalles",
+    root: "Tonique (Root)",
+    pattern: "Gamme / Accord",
+    display: "Affichage",
+    modeInt: "Intervalles",
+    modeNote: "Notes",
+    accidental: "Altérations",
+    frets: "Frettes",
+    audio: "Audio",
+    strum: "▶ Égrainer (cordes actives)",
+    hint: "Cliquez à gauche du sillet (avant frette 0) ou sur une pastille pour filtrer les cordes actives sans griser le manche :",
+    allStrings: "Toutes",
+    dictTitle: "Structure & Formule",
+    quizTitle: "Quiz Manche & Oreille",
+    score: "Score",
+    streak: "Série",
+    newQ: "Nouvelle question",
+    replayQ: "🔊 Réécouter",
+    promptNote: "Quelle est la note mise en surbrillance (corde {s}, frette {f}) ?",
+    promptInt: "Quel est l'intervalle par rapport à {r} (corde {s}, frette {f}) ?",
+    correct: "Exact !",
+    wrong: "Raté — la bonne réponse était : {a}",
+    noString: "Activez au moins une corde pour lancer le quiz.",
+    excludedTitle: "Corde exclue du jeu et du quiz (reste visible sur le manche)",
+    includedTitle: "Corde active",
+    patterns: {
+      major_scale: { name: "Gamme Majeure (Ionien)", desc: "Gamme diatonique de référence, lumineuse et stable." },
+      natural_minor: { name: "Gamme Mineure Naturelle (Éolien)", desc: "Gamme mineure standard avec tierce, sixte et septième mineures." },
+      pentatonic_minor: { name: "Pentatonique Mineure", desc: "5 notes incontournables pour le blues, le rock et l'improvisation." },
+      pentatonic_major: { name: "Pentatonique Majeure", desc: "Sonorité ouverte, country, folk et americana." },
+      dorian: { name: "Mode Dorien", desc: "Mineur avec une sixte majeure (6) caractéristique, très utilisé en folk, funk et jazz." },
+      mixolydian: { name: "Mode Mixolydien", desc: "Majeur avec septième mineure (b7), idéal pour le country, blues-rock et reels." },
+      chord_maj: { name: "Accord Majeur (Triade)", desc: "Fondamentale, tierce majeure et quinte juste (1 - 3 - 5)." },
+      chord_min: { name: "Accord Mineur (Triade)", desc: "Fondamentale, tierce mineure et quinte juste (1 - b3 - 5)." },
+      chord_7: { name: "Accord de Septième (7)", desc: "Triade majeure enrichie d'une septième mineure (1 - 3 - 5 - b7)." },
+      chord_maj7: { name: "Accord Majeur 7 (Maj7)", desc: "Sonorité douce et suspendue (1 - 3 - 5 - 7)." },
+      chord_min7: { name: "Accord Mineur 7 (m7)", desc: "Triade mineure avec septième mineure (1 - b3 - 5 - b7)." },
+      chord_sus2: { name: "Accord Sus2", desc: "Tierce remplacée par la seconde majeure (1 - 2 - 5), très ouvert." },
+      chord_sus4: { name: "Accord Sus4", desc: "Tierce remplacée par la quarte juste (1 - 4 - 5)." }
+    }
+  },
+  en: {
+    title: "Fretboard & Interval Trainer",
+    root: "Root Note",
+    pattern: "Scale / Chord",
+    display: "Display",
+    modeInt: "Intervals",
+    modeNote: "Notes",
+    accidental: "Accidentals",
+    frets: "Frets",
+    audio: "Audio",
+    strum: "▶ Strum (active strings)",
+    hint: "Click left of the nut (before fret 0) or on a pill to include/exclude strings without dimming the fretboard:",
+    allStrings: "All",
+    dictTitle: "Structure & Formula",
+    quizTitle: "Fretboard & Ear Quiz",
+    score: "Score",
+    streak: "Streak",
+    newQ: "New Question",
+    replayQ: "🔊 Replay",
+    promptNote: "Identify the highlighted note (string {s}, fret {f}):",
+    promptInt: "Identify the interval relative to {r} (string {s}, fret {f}):",
+    correct: "Correct!",
+    wrong: "Incorrect — the answer was: {a}",
+    noString: "Enable at least one string to start the quiz.",
+    excludedTitle: "String excluded from playback & quiz (remains visible on fretboard)",
+    includedTitle: "Active string",
+    patterns: {
+      major_scale: { name: "Major Scale (Ionian)", desc: "Standard bright diatonic scale." },
+      natural_minor: { name: "Natural Minor Scale (Aeolian)", desc: "Standard minor scale with b3, b6, and b7." },
+      pentatonic_minor: { name: "Minor Pentatonic", desc: "5-note essential scale for blues, rock, and soloing." },
+      pentatonic_major: { name: "Major Pentatonic", desc: "Open country, folk, and Americana sound." },
+      dorian: { name: "Dorian Mode", desc: "Minor scale with a raised natural 6th, popular in folk and jazz." },
+      mixolydian: { name: "Mixolydian Mode", desc: "Major scale with a b7, staple for country, blues-rock, and reels." },
+      chord_maj: { name: "Major Triad", desc: "Root, major third, and perfect fifth (1 - 3 - 5)." },
+      chord_min: { name: "Minor Triad", desc: "Root, minor third, and perfect fifth (1 - b3 - 5)." },
+      chord_7: { name: "Dominant 7th Chord (7)", desc: "Major triad with a minor seventh (1 - 3 - 5 - b7)." },
+      chord_maj7: { name: "Major 7th Chord (Maj7)", desc: "Lush, resolved jazz/ambient chord (1 - 3 - 5 - 7)." },
+      chord_min7: { name: "Minor 7th Chord (m7)", desc: "Minor triad with a minor seventh (1 - b3 - 5 - b7)." },
+      chord_sus2: { name: "Sus2 Chord", desc: "Replaces the 3rd with a major 2nd (1 - 2 - 5)." },
+      chord_sus4: { name: "Sus4 Chord", desc: "Replaces the 3rd with a perfect 4th (1 - 4 - 5)." }
+    }
+  },
+  de: {
+    title: "Griffbrett- & Intervall-Trainer",
+    root: "Grundton",
+    pattern: "Tonleiter / Akkord",
+    display: "Anzeige",
+    modeInt: "Intervalle",
+    modeNote: "Noten",
+    accidental: "Vorzeichen",
+    frets: "Bünde",
+    audio: "Audio",
+    strum: "▶ Anschlagen (aktive Saiten)",
+    hint: "Klicke links vom Sattel (vor Bund 0) oder auf eine Saite, um sie ohne Ausgrauen des Griffbretts ein-/auszuschließen:",
+    allStrings: "Alle",
+    dictTitle: "Aufbau & Formel",
+    quizTitle: "Griffbrett- & Gehör-Quiz",
+    score: "Punkte",
+    streak: "Serie",
+    newQ: "Neue Frage",
+    replayQ: "🔊 Wiederholen",
+    promptNote: "Welche Note ist markiert (Saite {s}, Bund {f})?",
+    promptInt: "Welches Intervall zu {r} ist markiert (Saite {s}, Bund {f})?",
+    correct: "Richtig!",
+    wrong: "Falsch — richtig war: {a}",
+    noString: "Aktiviere mindestens eine Saite für das Quiz.",
+    excludedTitle: "Saite vom Quiz & Klang ausgeschlossen (bleibt sichtbar)",
+    includedTitle: "Aktive Saite",
+    patterns: {
+      major_scale: { name: "Dur-Tonleiter (Ionisch)", desc: "Klassische diatonische Dur-Tonleiter." },
+      natural_minor: { name: "Natürliches Moll (Äolisch)", desc: "Standard-Molltonleiter mit b3, b6 und b7." },
+      pentatonic_minor: { name: "Moll-Pentatonik", desc: "5-Ton-Skala für Blues, Rock und Improvisation." },
+      pentatonic_major: { name: "Dur-Pentatonik", desc: "Offener Klang für Country, Folk und Americana." },
+      dorian: { name: "Dorischer Modus", desc: "Moll-Skala mit großer Sexte (6)." },
+      mixolydian: { name: "Mixolydischer Modus", desc: "Dur-Skala mit kleiner Septime (b7)." },
+      chord_maj: { name: "Dur-Dreiklang", desc: "Grundton, große Terz und reine Quinte (1 - 3 - 5)." },
+      chord_min: { name: "Moll-Dreiklang", desc: "Grundton, kleine Terz und reine Quinte (1 - b3 - 5)." },
+      chord_7: { name: "Dominantseptakkord (7)", desc: "Dur-Dreiklang mit kleiner Septime (1 - 3 - 5 - b7)." },
+      chord_maj7: { name: "Major-7-Akkord (Maj7)", desc: "Weicher Vierklang mit großer Septime (1 - 3 - 5 - 7)." },
+      chord_min7: { name: "Moll-7-Akkord (m7)", desc: "Moll-Dreiklang mit kleiner Septime (1 - b3 - 5 - b7)." },
+      chord_sus2: { name: "Sus2-Akkord", desc: "Große Sekunde statt Terz (1 - 2 - 5)." },
+      chord_sus4: { name: "Sus4-Akkord", desc: "Reine Quarte statt Terz (1 - 4 - 5)." }
+    }
+  },
+  es: {
+    title: "Entrenador de Mástil e Intervalos",
+    root: "Tónica (Root)",
+    pattern: "Escala / Acorde",
+    display: "Visualización",
+    modeInt: "Intervalos",
+    modeNote: "Notas",
+    accidental: "Alteraciones",
+    frets: "Trastes",
+    audio: "Audio",
+    strum: "▶ Rasguear (cuerdas activas)",
+    hint: "Haz clic a la izquierda de la cejuela (antes del traste 0) para incluir o excluir cuerdas sin oscurecer el mástil:",
+    allStrings: "Todas",
+    dictTitle: "Estructura y Fórmula",
+    quizTitle: "Quiz de Mástil y Oído",
+    score: "Puntos",
+    streak: "Racha",
+    newQ: "Nueva pregunta",
+    replayQ: "🔊 Escuchar",
+    promptNote: "¿Qué nota está resaltada (cuerda {s}, traste {f})?",
+    promptInt: "¿Qué intervalo respecto a {r} está resaltado (cuerda {s}, traste {f})?",
+    correct: "¡Correcto!",
+    wrong: "Incorrecto — la respuesta era: {a}",
+    noString: "Activa al menos una cuerda para iniciar el quiz.",
+    excludedTitle: "Cuerda excluida del quiz y audio (sigue visible en el mástil)",
+    includedTitle: "Cuerda activa",
+    patterns: {
+      major_scale: { name: "Escala Mayor (Jónica)", desc: "Escala diatónica mayor de referencia." },
+      natural_minor: { name: "Escala Menor Natural (Eólica)", desc: "Escala menor estándar con b3, b6 y b7." },
+      pentatonic_minor: { name: "Pentatónica Menor", desc: "Escala de 5 notas esencial para blues y rock." },
+      pentatonic_major: { name: "Pentatónica Mayor", desc: "Sonido abierto estilo country y folk." },
+      dorian: { name: "Modo Dórico", desc: "Escala menor con sexta mayor (6)." },
+      mixolydian: { name: "Modo Mixolidio", desc: "Escala mayor con séptima menor (b7)." },
+      chord_maj: { name: "Acorde Mayor (Tríada)", desc: "Tónica, tercera mayor y quinta justa (1 - 3 - 5)." },
+      chord_min: { name: "Acorde Menor (Tríada)", desc: "Tónica, tercera menor y quinta justa (1 - b3 - 5)." },
+      chord_7: { name: "Acorde Séptima (7)", desc: "Tríada mayor con séptima menor (1 - 3 - 5 - b7)." },
+      chord_maj7: { name: "Acorde Mayor 7 (Maj7)", desc: "Sonoridad abierta y cálida (1 - 3 - 5 - 7)." },
+      chord_min7: { name: "Acorde Menor 7 (m7)", desc: "Tríada menor con séptima menor (1 - b3 - 5 - b7)." },
+      chord_sus2: { name: "Acorde Sus2", desc: "Sustituye la tercera por segunda mayor (1 - 2 - 5)." },
+      chord_sus4: { name: "Acorde Sus4", desc: "Sustituye la tercera por cuarta justa (1 - 4 - 5)." }
+    }
+  },
+  pt: {
+    title: "Treinador de Braço e Intervalos",
+    root: "Tônica (Root)",
+    pattern: "Escala / Acorde",
+    display: "Exibição",
+    modeInt: "Intervalos",
+    modeNote: "Notas",
+    accidental: "Acidentes",
+    frets: "Trastes",
+    audio: "Áudio",
+    strum: "▶ Dedilhar (cordas ativas)",
+    hint: "Clique à esquerda da pestana (antes do traste 0) para incluir/excluir cordas sem escurecer o braço:",
+    allStrings: "Todas",
+    dictTitle: "Estrutura e Fórmula",
+    quizTitle: "Quiz de Braço e Ouvido",
+    score: "Pontos",
+    streak: "Sequência",
+    newQ: "Nova pergunta",
+    replayQ: "🔊 Ouvir",
+    promptNote: "Qual é a nota destacada (corda {s}, traste {f})?",
+    promptInt: "Qual é o intervalo em relação a {r} (corda {s}, traste {f})?",
+    correct: "Correto!",
+    wrong: "Incorreto — a resposta era: {a}",
+    noString: "Ative pelo menos uma corda para iniciar o quiz.",
+    excludedTitle: "Corda excluída do quiz e áudio (permanece visível no braço)",
+    includedTitle: "Corda ativa",
+    patterns: {
+      major_scale: { name: "Escala Maior (Jônio)", desc: "Escala diatônica maior de referência." },
+      natural_minor: { name: "Escala Menor Natural (Eólio)", desc: "Escala menor padrão com b3, b6 e b7." },
+      pentatonic_minor: { name: "Pentatônica Menor", desc: "Escala de 5 notas essencial para blues e rock." },
+      pentatonic_major: { name: "Pentatônica Maior", desc: "Sonoridade aberta de country e folk." },
+      dorian: { name: "Modo Dórico", desc: "Escala menor com sexta maior (6)." },
+      mixolydian: { name: "Modo Mixolídio", desc: "Escala maior com sétima menor (b7)." },
+      chord_maj: { name: "Acorde Maior (Tríade)", desc: "Tônica, terça maior e quinta justa (1 - 3 - 5)." },
+      chord_min: { name: "Acorde Menor (Tríade)", desc: "Tônica, terça menor e quinta justa (1 - b3 - 5)." },
+      chord_7: { name: "Acorde com Sétima (7)", desc: "Tríade maior com sétima menor (1 - 3 - 5 - b7)." },
+      chord_maj7: { name: "Acorde Maior 7 (Maj7)", desc: "Sonoridade suave e aberta (1 - 3 - 5 - 7)." },
+      chord_min7: { name: "Acorde Menor 7 (m7)", desc: "Tríade menor com sétima menor (1 - b3 - 5 - b7)." },
+      chord_sus2: { name: "Acorde Sus2", desc: "Substitui a terça pela segunda maior (1 - 2 - 5)." },
+      chord_sus4: { name: "Acorde Sus4", desc: "Substitui a terça pela quarta justa (1 - 4 - 5)." }
+    }
+  }
+};
+
+const NOTES_SHARP = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const NOTES_FLAT  = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+
+const INTERVAL_META = [
+  { semi: 0,  label: "1",  color: "var(--c-1)" },
+  { semi: 1,  label: "b2", color: "var(--c-b2)" },
+  { semi: 2,  label: "2",  color: "var(--c-2)" },
+  { semi: 3,  label: "b3", color: "var(--c-b3)" },
+  { semi: 4,  label: "3",  color: "var(--c-3)" },
+  { semi: 5,  label: "4",  color: "var(--c-4)" },
+  { semi: 6,  label: "b5", color: "var(--c-b5)" },
+  { semi: 7,  label: "5",  color: "var(--c-5)" },
+  { semi: 8,  label: "b6", color: "var(--c-b6)" },
+  { semi: 9,  label: "6",  color: "var(--c-6)" },
+  { semi: 10, label: "b7", color: "var(--c-b7)" },
+  { semi: 11, label: "7",  color: "var(--c-7)" }
+];
+
+const PATTERNS = {
+  major_scale:      [0, 2, 4, 5, 7, 9, 11],
+  natural_minor:    [0, 2, 3, 5, 7, 8, 10],
+  pentatonic_minor: [0, 3, 5, 7, 10],
+  pentatonic_major: [0, 2, 4, 7, 9],
+  dorian:           [0, 2, 3, 5, 7, 9, 10],
+  mixolydian:       [0, 2, 4, 5, 7, 9, 10],
+  chord_maj:        [0, 4, 7],
+  chord_min:        [0, 3, 7],
+  chord_7:          [0, 4, 7, 10],
+  chord_maj7:       [0, 4, 7, 11],
+  chord_min7:       [0, 3, 7, 10],
+  chord_sus2:       [0, 2, 7],
+  chord_sus4:       [0, 5, 7]
+};
+
+// De l'aigu (index 0 = e4) au grave (index 5 = E2)
+const STRINGS = [
+  { id: 0, label: "e", midi: 64, gauge: 1.2 },
+  { id: 1, label: "B", midi: 59, gauge: 1.5 },
+  { id: 2, label: "G", midi: 55, gauge: 1.9 },
+  { id: 3, label: "D", midi: 50, gauge: 2.4 },
+  { id: 4, label: "A", midi: 45, gauge: 2.9 },
+  { id: 5, label: "E", midi: 40, gauge: 3.4 }
+];
+
+const INLAY_FRETS = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
+
+const state = {
+  lang: "fr",
+  root: 0, // C
+  pattern: "major_scale",
+  display: "intervals",
+  accidental: "sharp",
+  frets: 15,
+  activeStrings: [true, true, true, true, true, true],
+  quiz: {
+    active: false,
+    stringIdx: 0,
+    fret: 0,
+    answer: "",
+    score: 0,
+    streak: 0
+  }
+};
+
+// Audio Engine (Karplus-Strong plucked string)
+let audioCtx = null;
+function pluckMidi(midi) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    const freq = 440 * Math.pow(2, (midi - 69) / 12);
+    const sr = audioCtx.sampleRate;
+    const period = Math.max(2, Math.round(sr / freq));
+    const duration = 1.6;
+    const totalSamples = Math.round(sr * duration);
+
+    const buffer = audioCtx.createBuffer(1, totalSamples, sr);
+    const data = buffer.getChannelData(0);
+    const ring = new Float32Array(period);
+
+    for (let i = 0; i < period; i++) {
+      ring[i] = Math.random() * 2 - 1;
+    }
+
+    let ptr = 0;
+    const decay = 0.994;
+    for (let i = 0; i < totalSamples; i++) {
+      const nextPtr = (ptr + 1) % period;
+      const val = 0.5 * (ring[ptr] + ring[nextPtr]) * decay;
+      ring[ptr] = val;
+      data[i] = val * 0.35;
+      ptr = nextPtr;
+    }
+
+    const src = audioCtx.createBufferSource();
+    src.buffer = buffer;
+    src.connect(audioCtx.destination);
+    src.start();
+  } catch (e) {}
+}
+
+function getNoteName(midi) {
+  const idx = ((midi % 12) + 12) % 12;
+  return state.accidental === "sharp" ? NOTES_SHARP[idx] : NOTES_FLAT[idx];
+}
+
+function populateSelects() {
+  const rootSel = document.getElementById("root-select");
+  const prevRoot = state.root;
+  rootSel.innerHTML = "";
+  for (let i = 0; i < 12; i++) {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = state.accidental === "sharp" ? NOTES_SHARP[i] : NOTES_FLAT[i];
+    if (i === prevRoot) opt.selected = true;
+    rootSel.appendChild(opt);
+  }
+
+  const patSel = document.getElementById("pattern-select");
+  const prevPat = state.pattern;
+  patSel.innerHTML = "";
+  const t = I18N[state.lang].patterns;
+  Object.keys(PATTERNS).forEach(key => {
+    const opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = t[key].name;
+    if (key === prevPat) opt.selected = true;
+    patSel.appendChild(opt);
+  });
+}
+
+function renderStringPills() {
+  const container = document.getElementById("string-pills");
+  const t = I18N[state.lang];
+  container.innerHTML = "";
+
+  const allBtn = document.createElement("button");
+  allBtn.type = "button";
+  allBtn.className = "string-pill";
+  allBtn.textContent = t.allStrings;
+  allBtn.onclick = () => {
+    state.activeStrings = [true, true, true, true, true, true];
+    renderAll();
+  };
+  container.appendChild(allBtn);
+
+  STRINGS.forEach((s, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const isAct = state.activeStrings[idx];
+    btn.className = "string-pill " + (isAct ? "active" : "excluded");
+    btn.textContent = (idx + 1) + " (" + s.label + ")";
+    btn.onclick = () => {
+      state.activeStrings[idx] = !state.activeStrings[idx];
+      renderAll();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function renderFretboard() {
+  const fb = document.getElementById("fretboard");
+  const t = I18N[state.lang];
+  const fretCount = state.frets;
+  // 1 colonne pré-sillet + frette 0 + frettes 1..N
+  const gridCols = `56px 46px repeat(${fretCount}, minmax(42px, 1fr))`;
+
+  let html = `<div class="fret-numbers" style="grid-template-columns:${gridCols};">`;
+  html += `<div></div><div>0</div>`;
+  for (let f = 1; f <= fretCount; f++) {
+    html += `<div>${f}</div>`;
+  }
+  html += `</div><div class="neck-body">`;
+
+  const activeIntervals = PATTERNS[state.pattern];
+
+  STRINGS.forEach((s, sIdx) => {
+    const isStringActive = state.activeStrings[sIdx];
+    const headerClass = isStringActive ? "active" : "excluded";
+    const iconChar = isStringActive ? "✓" : "✕";
+    const headerTitle = isStringActive ? t.includedTitle : t.excludedTitle;
+
+    html += `<div class="string-row" style="grid-template-columns:${gridCols};">`;
+    // Corde métallique traversant les cases (pas la colonne pré-sillet)
+    html += `<div class="string-wire" style="left:56px; height:${s.gauge}px;"></div>`;
+
+    // Zone à gauche du sillet (avant frette 0)
+    html += `<div class="string-header ${headerClass}" data-sidx="${sIdx}" title="${headerTitle}">
+               <span class="string-status-icon">${iconChar}</span>
+               <span class="string-name">${s.label}</span>
+             </div>`;
+
+    for (let f = 0; f <= fretCount; f++) {
+      const midi = s.midi + f;
+      const noteIdx = midi % 12;
+      const semi = (noteIdx - state.root + 12) % 12;
+      const meta = INTERVAL_META[semi];
+      const inPattern = activeIntervals.includes(semi);
+
+      const isQuizTarget = state.quiz.active && state.quiz.stringIdx === sIdx && state.quiz.fret === f;
+      const labelText = state.display === "intervals" ? meta.label : getNoteName(midi);
+
+      // Repères de manche sur les cordes centrales (index 2 et 3)
+      let inlayHtml = "";
+      if (INLAY_FRETS.includes(f)) {
+        if (f === 12 || f === 24) {
+          if (sIdx === 1 || sIdx === 4) inlayHtml = `<div class="inlay-dot"></div>`;
+        } else if (sIdx === 2) {
+          inlayHtml = `<div class="inlay-dot" style="transform:translateY(19px);"></div>`;
+        }
+      }
+
+      let dotHtml = "";
+      if (isQuizTarget) {
+        dotHtml = `<div class="note-dot quiz-target">?</div>`;
+      } else if (inPattern) {
+        dotHtml = `<div class="note-dot" style="background:${meta.color};">${labelText}</div>`;
+      } else {
+        dotHtml = `<div class="note-dot ghost">${labelText}</div>`;
+      }
+
+      html += `<div class="fret-cell ${f === 0 ? "open-fret" : ""}" data-midi="${midi}" data-sidx="${sIdx}" data-fret="${f}">
+                 ${inlayHtml}
+                 ${dotHtml}
+               </div>`;
+    }
+    html += `</div>`;
+  });
+
+  html += `</div>`;
+  fb.innerHTML = html;
+
+  // Événements clic sur l'en-tête pré-sillet
+  fb.querySelectorAll(".string-header").forEach(el => {
+    el.onclick = () => {
+      const idx = parseInt(el.dataset.sidx, 10);
+      state.activeStrings[idx] = !state.activeStrings[idx];
+      renderAll();
+    };
+  });
+
+  // Événements clic sur une frette (son Karplus-Strong)
+  fb.querySelectorAll(".fret-cell").forEach(el => {
+    el.onclick = () => {
+      const midi = parseInt(el.dataset.midi, 10);
+      pluckMidi(midi);
+    };
+  });
+}
+
+function renderLegendAndDict() {
+  const t = I18N[state.lang];
+  const activeIntervals = PATTERNS[state.pattern];
+
+  const leg = document.getElementById("interval-legend");
+  leg.innerHTML = INTERVAL_META.map(m => `
+    <div class="legend-item">
+      <span class="legend-swatch" style="background:${m.color};"></span>
+      <span>${m.label}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("dict-name").textContent =
+    `${getNoteName(state.root)} — ${t.patterns[state.pattern].name}`;
+  document.getElementById("dict-desc").textContent = t.patterns[state.pattern].desc;
+
+  const badges = document.getElementById("dict-badges");
+  badges.innerHTML = activeIntervals.map(semi => {
+    const meta = INTERVAL_META[semi];
+    const noteName = getNoteName(state.root + semi);
+    return `<span class="formula-badge" style="background:${meta.color};">${meta.label} (${noteName})</span>`;
+  }).join("");
+}
+
+function startNewQuestion() {
+  const t = I18N[state.lang];
+  const enabledIndices = state.activeStrings
+    .map((v, i) => v ? i : -1)
+    .filter(i => i !== -1);
+
+  const promptEl = document.getElementById("quiz-prompt");
+  const optsEl = document.getElementById("quiz-options");
+  const fbEl = document.getElementById("quiz-feedback");
+  fbEl.textContent = "";
+
+  if (enabledIndices.length === 0) {
+    state.quiz.active = false;
+    promptEl.textContent = t.noString;
+    optsEl.innerHTML = "";
+    renderFretboard();
+    return;
+  }
+
+  const sIdx = enabledIndices[Math.floor(Math.random() * enabledIndices.length)];
+  const fret = Math.floor(Math.random() * (Math.min(state.frets, 15) + 1));
+  const midi = STRINGS[sIdx].midi + fret;
+  const semi = ((midi % 12) - state.root + 12) % 12;
+
+  const askInterval = state.display === "intervals";
+  const correctAnswer = askInterval ? INTERVAL_META[semi].label : getNoteName(midi);
+
+  state.quiz.active = true;
+  state.quiz.stringIdx = sIdx;
+  state.quiz.fret = fret;
+  state.quiz.answer = correctAnswer;
+
+  const pool = askInterval
+    ? INTERVAL_META.map(m => m.label)
+    : (state.accidental === "sharp" ? NOTES_SHARP : NOTES_FLAT);
+
+  const choices = new Set([correctAnswer]);
+  while (choices.size < 4) {
+    choices.add(pool[Math.floor(Math.random() * pool.length)]);
+  }
+  const shuffled = Array.from(choices).sort(() => Math.random() - 0.5);
+
+  const tpl = askInterval ? t.promptInt : t.promptNote;
+  promptEl.textContent = tpl
+    .replace("{s}", `${sIdx + 1} (${STRINGS[sIdx].label})`)
+    .replace("{f}", fret)
+    .replace("{r}", getNoteName(state.root));
+
+  optsEl.innerHTML = shuffled.map(ch => `<button type="button">${ch}</button>`).join("");
+  optsEl.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      if (btn.textContent === state.quiz.answer) {
+        state.quiz.score++;
+        state.quiz.streak++;
+        fbEl.style.color = "#4ade80";
+        fbEl.textContent = t.correct;
+        pluckMidi(midi);
+        setTimeout(startNewQuestion, 850);
+      } else {
+        state.quiz.streak = 0;
+        fbEl.style.color = "#f87171";
+        fbEl.textContent = t.wrong.replace("{a}", state.quiz.answer);
+      }
+      document.getElementById("quiz-score").textContent = state.quiz.score;
+      document.getElementById("quiz-streak").textContent = state.quiz.streak;
+    };
+  });
+
+  pluckMidi(midi);
+  renderFretboard();
+}
+
+function strumActiveStrings() {
+  const activeIntervals = PATTERNS[state.pattern];
+  // Égrène du grave (index 5) vers l'aigu (index 0) uniquement sur les cordes actives
+  let delay = 0;
+  for (let sIdx = 5; sIdx >= 0; sIdx--) {
+    if (!state.activeStrings[sIdx]) continue;
+    const baseMidi = STRINGS[sIdx].midi;
+    // Cherche la première note de la gamme/accord entre la frette 0 et 5
+    for (let f = 0; f <= 5; f++) {
+      const semi = ((baseMidi + f) % 12 - state.root + 12) % 12;
+      if (activeIntervals.includes(semi)) {
+        setTimeout(() => pluckMidi(baseMidi + f), delay);
+        delay += 95;
+        break;
+      }
+    }
+  }
+}
+
+function applyTranslations() {
+  const t = I18N[state.lang];
+  document.documentElement.lang = state.lang;
+  document.getElementById("ui-title").textContent = t.title;
+  document.getElementById("lbl-root").textContent = t.root;
+  document.getElementById("lbl-pattern").textContent = t.pattern;
+  document.getElementById("lbl-display").textContent = t.display;
+  document.getElementById("btn-mode-int").textContent = t.modeInt;
+  document.getElementById("btn-mode-note").textContent = t.modeNote;
+  document.getElementById("lbl-accidental").textContent = t.accidental;
+  document.getElementById("lbl-frets").textContent = t.frets;
+  document.getElementById("lbl-audio").textContent = t.audio;
+  document.getElementById("btn-strum").textContent = t.strum;
+  document.getElementById("string-filter-hint").textContent = t.hint;
+  document.getElementById("dict-title").textContent = t.dictTitle;
+  document.getElementById("quiz-title").textContent = t.quizTitle;
+  document.getElementById("lbl-score").textContent = t.score;
+  document.getElementById("lbl-streak").textContent = t.streak;
+  document.getElementById("btn-new-q").textContent = t.newQ;
+  document.getElementById("btn-replay-q").textContent = t.replayQ;
+}
+
+function renderAll() {
+  applyTranslations();
+  populateSelects();
+  renderStringPills();
+  renderFretboard();
+  renderLegendAndDict();
+}
+
+// Event Listeners
+document.getElementById("lang-select").onchange = e => {
+  state.lang = e.target.value;
+  renderAll();
+  if (state.quiz.active) startNewQuestion();
+};
+
+document.getElementById("root-select").onchange = e => {
+  state.root = parseInt(e.target.value, 10);
+  renderAll();
+  if (state.quiz.active) startNewQuestion();
+};
+
+document.getElementById("pattern-select").onchange = e => {
+  state.pattern = e.target.value;
+  renderAll();
+};
+
+document.querySelectorAll("#display-mode button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#display-mode button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.display = btn.dataset.val;
+    renderAll();
+    if (state.quiz.active) startNewQuestion();
+  };
+});
+
+document.querySelectorAll("#accidental-mode button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#accidental-mode button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.accidental = btn.dataset.val;
+    renderAll();
+    if (state.quiz.active) startNewQuestion();
+  };
+});
+
+document.getElementById("fret-count").onchange = e => {
+  state.frets = parseInt(e.target.value, 10);
+  renderFretboard();
+};
+
+document.getElementById("btn-strum").onclick = strumActiveStrings;
+document.getElementById("btn-new-q").onclick = startNewQuestion;
+document.getElementById("btn-replay-q").onclick = () => {
+  if (state.quiz.active) {
+    pluckMidi(STRINGS[state.quiz.stringIdx].midi + state.quiz.fret);
+  }
+};
+
+// Initialisation
+renderAll();
+</script>
+</body>
+</html>
