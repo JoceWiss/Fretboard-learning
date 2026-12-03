@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2238%22%20fill%3D%22%23141822%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2268%22%20fill%3D%22%23222736%22%20stroke%3D%22%23384057%22%20stroke-width%3D%223%22/%3E%3Cg%20transform%3D%22translate%2818%2C%2022%29%22%3E%3C%21--%20Manche%20/%20talon%20--%3E%3Cpath%20d%3D%22M%208%20106%20L%2034%2094%20L%2040%20108%20L%2014%20120%20Z%22%20fill%3D%22%238c5832%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%223%22/%3E%3C%21--%20T%C3%AAte%20type%20Stratocaster%20--%3E%3Cpath%20d%3D%22M%2032%2096%20C%2046%2066%2C%2068%2038%2C%2096%2026%20C%20114%2018%2C%20134%2022%2C%20142%2036%20C%20149%2048%2C%20142%2066%2C%20126%2076%20C%20102%2090%2C%2074%20102%2C%2042%20110%20Z%22%20fill%3D%22%23c98449%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22/%3E%3C%21--%20Touche%20fonc%C3%A9e%20en%20bout%20de%20manche%20--%3E%3Cpath%20d%3D%22M%2010%20107%20L%2033%2096%20L%2037%20104%20L%2014%20115%20Z%22%20fill%3D%22%232c1d14%22/%3E%3C%21--%206%20m%C3%A9caniques%20align%C3%A9es%20sur%20le%20bord%20sup%C3%A9rieur%20--%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2254%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%2243%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2291%22%20cy%3D%2234%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2229%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%2230%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22134%22%20cy%3D%2238%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3C%21--%20Petits%20axes%20de%20cordes%20--%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2264%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2253%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%2287%22%20cy%3D%2244%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%22102%22%20cy%3D%2239%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%22117%22%20cy%3D%2240%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%22129%22%20cy%3D%2247%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2238%22%20fill%3D%22%23141822%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2268%22%20fill%3D%22%23222736%22%20stroke%3D%22%23384057%22%20stroke-width%3D%223%22/%3E%3Cg%20transform%3D%22translate%2818%2C%2022%29%22%3E%3C%21--%20Manche%20/%20talon%20--%3E%3Cpath%20d%3D%22M%208%20106%20L%2034%2094%20L%2040%20108%20L%2014%20120%20Z%22%20fill%3D%22%238c5832%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%223%22/%3E%3C%21--%20T%C3%AAte%20type%20Stratocaster%20--%3E%3Cpath%20d%3D%22M%2032%2096%20C%2046%2066%2C%2068%2038%2C%2096%2026%20C%20114%2018%2C%20134%2022%2C%20142%2036%20C%20149%2048%2C%20142%2066%2C%20126%2076%20C%20102%2090%2C%2074%20102%2C%2042%20110%20Z%22%20fill%3D%22%23c98449%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22/%3E%3C%21--%20Touche%20fonc%C3%A9e%20en%20bout%20de%20manche%20--%3E%3Cpath%20d%3D%22M%2010%20107%20L%2033%2096%20L%2037%20104%20L%2014%20115%20Z%22%20fill%3D%22%232c1d14%22/%3E%3C%21--%206%20m%C3%A9caniques%20align%C3%A9es%20sur%20le%20bord%20sup%C3%A9rieur%20--%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2254%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%2243%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2291%22%20cy%3D%2234%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2229%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%2230%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22134%22%20cy%3D%2238%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3C%21--%20Petits%20axes%20de%20cordes%20--%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2264%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2253%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%2287%22%20cy%3D%2244%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%22102%22%20cy%3D%2239%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%22117%22%20cy%3D%2240%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%22129%22%20cy%3D%2247%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon-precomposed" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2238%22%20fill%3D%22%23141822%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2290%22%20r%3D%2268%22%20fill%3D%22%23222736%22%20stroke%3D%22%23384057%22%20stroke-width%3D%223%22/%3E%3Cg%20transform%3D%22translate%2818%2C%2022%29%22%3E%3C%21--%20Manche%20/%20talon%20--%3E%3Cpath%20d%3D%22M%208%20106%20L%2034%2094%20L%2040%20108%20L%2014%20120%20Z%22%20fill%3D%22%238c5832%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%223%22/%3E%3C%21--%20T%C3%AAte%20type%20Stratocaster%20--%3E%3Cpath%20d%3D%22M%2032%2096%20C%2046%2066%2C%2068%2038%2C%2096%2026%20C%20114%2018%2C%20134%2022%2C%20142%2036%20C%20149%2048%2C%20142%2066%2C%20126%2076%20C%20102%2090%2C%2074%20102%2C%2042%20110%20Z%22%20fill%3D%22%23c98449%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22/%3E%3C%21--%20Touche%20fonc%C3%A9e%20en%20bout%20de%20manche%20--%3E%3Cpath%20d%3D%22M%2010%20107%20L%2033%2096%20L%2037%20104%20L%2014%20115%20Z%22%20fill%3D%22%232c1d14%22/%3E%3C%21--%206%20m%C3%A9caniques%20align%C3%A9es%20sur%20le%20bord%20sup%C3%A9rieur%20--%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2254%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%2243%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2291%22%20cy%3D%2234%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2229%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%2230%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%22134%22%20cy%3D%2238%22%20r%3D%225%22%20fill%3D%22%23cbd5e1%22%20stroke%3D%22%2318120e%22%20stroke-width%3D%222%22/%3E%3C%21--%20Petits%20axes%20de%20cordes%20--%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2264%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%2272%22%20cy%3D%2253%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%2287%22%20cy%3D%2244%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%22102%22%20cy%3D%2239%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%22117%22%20cy%3D%2240%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3Ccircle%20cx%3D%22129%22%20cy%3D%2247%22%20r%3D%222.2%22%20fill%3D%22%23f59e0b%22/%3E%3C/g%3E%3C/svg%3E">
+<title>Manche de Guitare — Notes & Intervalles</title>
+<style>
+  :root {
+    --bg: #181c26;
+    --panel: #222736;
+    --panel-border: #384057;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --error: #ef4444;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(circle at 50% 0%, #2b3245 0%, var(--bg) 70%);
+    color: var(--text);
+    margin: 0;
+    padding: 10px;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .header-bar {
+    width: 100%;
+    max-width: 1280px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: 1.05rem;
+    margin: 0;
+    color: var(--accent);
+    letter-spacing: 0.2px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  button {
+    background: #1a1d28;
+    color: var(--text);
+    border: 1px solid #30364a;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:hover, button:active {
+    border-color: #4f5878;
+    background: #222736;
+  }
+
+  /* Panneau de réglages */
+  .controls {
+    background: var(--panel);
+    padding: 12px 14px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1280px;
+    width: 100%;
+    margin-bottom: 8px;
+    border: 1px solid var(--panel-border);
+  }
+
+  .controls.collapsed {
+    display: none;
+  }
+
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.84rem;
+    flex: 1 1 165px;
+  }
+
+  .control-group label.title {
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    letter-spacing: 0.6px;
+  }
+
+  select, input[type="number"] {
+    background: #1a1d28;
+    color: var(--text);
+    border: 1px solid #30364a;
+    padding: 7px 9px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+
+  input[type="number"] {
+    width: 62px;
+    text-align: center;
+  }
+
+  .checkbox-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .string-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: #1a1d28;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #30364a;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.85rem;
+    min-width: 40px;
+  }
+
+  .string-toggle input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+  }
+
+  /* Zone d'exercice (stats + consigne) */
+  .exercise-box {
+    background: var(--panel);
+    padding: 8px 12px;
+    border-radius: 8px;
+    max-width: 1280px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 8px;
+    border: 1px solid var(--panel-border);
+  }
+
+  .stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .stats span strong {
+    color: var(--text);
+  }
+
+  .prompt {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin: 2px 0;
+    min-height: 1.45rem;
+    line-height: 1.3;
+  }
+
+  .prompt .highlight {
+    color: var(--accent);
+  }
+
+  .prompt .root-note {
+    color: #38bdf8;
+  }
+
+  /* Conteneur manche */
+  .fretboard-wrapper {
+    width: 100%;
+    max-width: 1280px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+
+  .fretboard-shell {
+    width: 100%;
+    background: #141822;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid #1e2230;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8);
+  }
+
+  .fretboard-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  .fret-hit {
+    cursor: pointer;
+  }
+
+  .fret-hit.inactive {
+    pointer-events: none;
+  }
+
+  .marker-group {
+    pointer-events: none;
+  }
+
+  #shapesLayer {
+    pointer-events: none;
+  }
+
+  /* Choix des notes / intervalles SOUS le manche */
+  .answer-panel {
+    width: 100%;
+    max-width: 1280px;
+  }
+
+  .note-buttons {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  .note-buttons.with-accidentals {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .note-buttons.interval-grid {
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 780px;
+  }
+
+  .note-btn {
+    padding: 10px 4px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    border-radius: 6px;
+  }
+
+  .note-btn.correct {
+    background: var(--success) !important;
+    color: #fff;
+    border-color: var(--success);
+  }
+
+  .note-btn.wrong {
+    background: var(--error) !important;
+    color: #fff;
+    border-color: var(--error);
+  }
+
+  /* Barre d'outils Carte des intervalles (Mode 6) */
+  .map-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .map-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border-radius: 6px;
+    background: #1a1d28;
+    border: 1px solid #30364a;
+    color: var(--muted);
+    transition: all 0.12s ease;
+  }
+
+  .map-chip .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .map-chip.active {
+    color: #ffffff;
+    background: #262c3d;
+    border-color: var(--chip-color, #f59e0b);
+    box-shadow: 0 0 0 1px var(--chip-color, #f59e0b) inset;
+  }
+
+  .map-chip.toggle-mode {
+    border-color: #38bdf8;
+    color: #e0f2fe;
+    background: #172536;
+  }
+
+  .mini-menu-btn {
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
+  /* Bascule automatique en mode paysage (téléphone tourné à l'horizontale) */
+  @media (orientation: landscape) and (max-height: 560px) {
+    body {
+      padding: 4px 8px;
+      gap: 3px;
+    }
+
+    .header-bar {
+      display: none !important;
+    }
+
+    .stats {
+      display: flex !important;
+      gap: 8px;
+      font-size: 0.72rem;
+      margin-bottom: 2px;
+    }
+
+    .controls {
+      margin-bottom: 4px;
+      padding: 8px 10px;
+      gap: 8px;
+    }
+
+    .controls.collapsed {
+      display: none !important;
+    }
+
+    .controls:not(.collapsed) {
+      display: flex !important;
+      flex-direction: row;
+      flex-wrap: wrap;
+      max-height: 44dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+      z-index: 20;
+    }
+
+    .exercise-box {
+      padding: 4px 10px;
+      margin-bottom: 2px;
+    }
+
+    .prompt {
+      font-size: 0.96rem;
+      margin: 0;
+      min-height: auto;
+    }
+
+    .fretboard-wrapper {
+      margin-bottom: 2px;
+    }
+
+    .fretboard-shell {
+      padding: 3px 6px;
+    }
+
+    .fretboard-svg {
+      max-height: 58dvh;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .note-btn {
+      padding: 6px 6px;
+      font-size: 0.84rem;
+    }
+
+    .map-chip {
+      padding: 4px 8px;
+      font-size: 0.76rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <h1>Manche de Guitare — Notes & Intervalles</h1>
+    <div class="header-actions">
+      <select id="langSelect" aria-label="Language" style="padding: 6px 8px; font-size: 0.8rem; font-weight: 700;">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+        <option value="de">DE</option>
+        <option value="es">ES</option>
+        <option value="pt">PT</option>
+      </select>
+      <button id="toggleSettingsBtn" type="button">Réglages ▾</button>
+    </div>
+  </div>
+
+  <div class="controls collapsed" id="controlsPanel">
+    <div class="control-group">
+      <label class="title">Mode d'exercice</label>
+      <select id="modeSelect">
+        <option value="identify">1. Nommer la case allumée</option>
+        <option value="locate">2. Toucher la note demandée</option>
+        <option value="interval_id">3. Nommer l'intervalle (depuis fondamentale)</option>
+        <option value="interval_loc">4. Toucher l'intervalle demandé</option>
+        <option value="interval_map">5. Carte des intervalles (autour d'une F)</option>
+        <option value="explore">6. Exploration libre</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label class="title">Accordage</label>
+      <select id="tuningSelect">
+        <option value="4,11,7,2,9,4">Standard (E A D G B E)</option>
+        <option value="4,11,8,4,11,4">Open E (E B E G# B E)</option>
+        <option value="2,9,7,2,9,2">DADGAD (D A D G A D)</option>
+        <option value="4,11,7,2,9,2">Drop D (D A D G B E)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label class="title">Cases (Min - Max)</label>
+      <div class="checkbox-row">
+        <input type="number" id="minFret" value="0" min="0" max="15" inputmode="numeric">
+        <span>à</span>
+        <input type="number" id="maxFret" value="12" min="0" max="15" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label class="title">Options & Notation</label>
+      <div class="checkbox-row">
+        <label class="string-toggle"><input type="checkbox" id="includeAccidentals"> # / b</label>
+        <label class="string-toggle"><input type="checkbox" id="soundEnabled" checked> Son</label>
+        <label class="string-toggle" title="Limiter les intervalles du mode 4 à ±4 cases"><input type="checkbox" id="proximityOnly" checked> ±4 cases</label>
+        <select id="notationSelect">
+          <option value="en">C D E F G A B</option>
+          <option value="fr">Do Ré Mi Fa Sol La Si</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="control-group" style="flex-basis: 100%;">
+      <label class="title">Cordes actives (1 = Aiguë, 6 = Grave)</label>
+      <div class="checkbox-row" id="stringCheckboxes">
+        <label class="string-toggle"><input type="checkbox" value="0" checked> 1</label>
+        <label class="string-toggle"><input type="checkbox" value="1" checked> 2</label>
+        <label class="string-toggle"><input type="checkbox" value="2" checked> 3</label>
+        <label class="string-toggle"><input type="checkbox" value="3" checked> 4</label>
+        <label class="string-toggle"><input type="checkbox" value="4" checked> 5</label>
+        <label class="string-toggle"><input type="checkbox" value="5" checked> 6</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <div class="stats" id="statsBar">
+      <span>Score : <strong id="scoreDisplay">0 / 0</strong></span>
+      <span>Série : <strong id="streakDisplay">0</strong></span>
+      <span>Moy : <strong id="avgTimeDisplay">-</strong></span>
+      <button id="resetStatsBtn" type="button" style="padding: 3px 8px; font-size: 0.75rem;">RAZ</button>
+      <button id="landscapeMenuBtn" class="mini-menu-btn" type="button">Réglages ▾</button>
+    </div>
+
+    <div class="prompt" id="promptText">Chargement...</div>
+  </div>
+
+  <div class="fretboard-wrapper">
+    <div class="fretboard-shell">
+      <svg id="fretboardSvg" class="fretboard-svg" viewBox="0 0 1200 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="nightBoardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#5c3d28" />
+            <stop offset="50%" stop-color="#704b32" />
+            <stop offset="100%" stop-color="#4d3220" />
+          </linearGradient>
+
+          <linearGradient id="openNutZoneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#282f42" />
+            <stop offset="100%" stop-color="#343d54" />
+          </linearGradient>
+
+          <linearGradient id="nutBoneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#cbd5e1" />
+            <stop offset="50%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#94a3b8" />
+          </linearGradient>
+
+          <linearGradient id="fretMetalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#64748b" />
+            <stop offset="50%" stop-color="#e2e8f0" />
+            <stop offset="100%" stop-color="#475569" />
+          </linearGradient>
+
+          <radialGradient id="nightInlayGrad" cx="40%" cy="40%" r="65%">
+            <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#475569" stop-opacity="0.25" />
+          </radialGradient>
+        </defs>
+
+        <g id="boardLayer"></g>
+        <g id="inlaysLayer"></g>
+        <g id="fretsLayer"></g>
+        <g id="stringsLayer"></g>
+        <g id="shapesLayer"></g>
+        <g id="hitTargetsLayer"></g>
+        <g id="markersLayer"></g>
+        <g id="labelsLayer"></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="answer-panel">
+    <div class="note-buttons" id="noteButtonsContainer"></div>
+  </div>
+
+<script>
+  const NOTES_EN = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const NOTES_FR = ['Do', 'Do#', 'Ré', 'Ré#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'Si'];
+  const NATURAL_INDICES = [0, 2, 4, 5, 7, 9, 11];
+  const TOTAL_FRETS = 15;
+  const INLAY_FRETS = [3, 5, 7, 9, 12, 15];
+
+  const INTERVALS = [
+    { semitones: 1,  short: 'm2', name: '2de mineure' },
+    { semitones: 2,  short: '2M', name: '2de majeure' },
+    { semitones: 3,  short: 'm3', name: '3ce mineure' },
+    { semitones: 4,  short: '3M', name: '3ce majeure' },
+    { semitones: 5,  short: '4J', name: '4te juste' },
+    { semitones: 6,  short: 'TT', name: 'Quinte dim / Trit.' },
+    { semitones: 7,  short: '5J', name: '5te juste' },
+    { semitones: 8,  short: 'm6', name: '6te mineure' },
+    { semitones: 9,  short: '6M', name: '6te majeure' },
+    { semitones: 10, short: '7m', name: '7ème mineure' },
+    { semitones: 11, short: '7M', name: '7ème majeure' }
+  ];
+
+  // Couleurs par famille d'intervalles pour le mode Carte des intervalles
+  const INTERVAL_STYLES = {
+    0:  { fill: '#0284c7', stroke: '#e0f2fe', text: '#ffffff', line: '#38bdf8' }, // Fondamentale / Octave
+    7:  { fill: '#f59e0b', stroke: '#fffbeb', text: '#090a0e', line: '#f59e0b' }, // Quinte juste (5J)
+    4:  { fill: '#10b981', stroke: '#ecfdf5', text: '#ffffff', line: '#10b981' }, // Tierce majeure (3M)
+    3:  { fill: '#a855f7', stroke: '#faf5ff', text: '#ffffff', line: '#c084fc' }, // Tierce mineure (m3)
+    5:  { fill: '#14b8a6', stroke: '#f0fdfa', text: '#090a0e', line: '#2dd4bf' }, // Quarte juste (4J)
+    10: { fill: '#f43f5e', stroke: '#fff1f2', text: '#ffffff', line: '#fb7185' }, // Septième mineure (7m)
+    11: { fill: '#ec4899', stroke: '#fdf2f8', text: '#ffffff', line: '#f472b6' }, // Septième majeure (7M)
+    2:  { fill: '#64748b', stroke: '#f1f5f9', text: '#ffffff', line: '#94a3b8' }, // Seconde majeure (2M)
+    9:  { fill: '#6366f1', stroke: '#eef2ff', text: '#ffffff', line: '#818cf8' }  // Sixte majeure (6M)
+  };
+
+  const MAP_FILTER_ITEMS = [
+    { semitones: 0,  labelKey: 'octaves', short: '8ve', color: '#38bdf8' },
+    { semitones: 7,  labelKey: 'fifth',   short: '5J',  color: '#f59e0b' },
+    { semitones: 4,  labelKey: 'maj3',    short: '3M',  color: '#10b981' },
+    { semitones: 3,  labelKey: 'min3',    short: 'm3',  color: '#a855f7' },
+    { semitones: 5,  labelKey: 'fourth',  short: '4J',  color: '#14b8a6' },
+    { semitones: 10, labelKey: 'min7',    short: '7m',  color: '#f43f5e' },
+    { semitones: 11, labelKey: 'maj7',    short: '7M',  color: '#ec4899' }
+  ];
+
+  const BOARD_X = 64;
+  const BOARD_Y = 14;
+  const BOARD_H = 270;
+  const OPEN_COL_W = 48;
+  const FRET_AREA_W = 1114;
+  const STRING_COUNT = 6;
+
+  const STRING_COLORS = ['#ffffff', '#f1f5f9', '#e2e8f0', '#fcd34d', '#fbbf24', '#f59e0b'];
+  const STRING_OUTLINES = ['#020617', '#020617', '#020617', '#1c1917', '#1c1917', '#1c1917'];
+  const STRING_THICKNESS = [1.8, 2.3, 2.9, 3.7, 4.6, 5.5];
+
+  const UI_I18N = {
+    fr: {
+      pageTitle: 'Manche de Guitare — Notes & Intervalles',
+      heading: 'Manche de Guitare — Notes & Intervalles',
+      settingsOpen: 'Réglages ▾',
+      settingsClose: 'Réglages ▴',
+      modeLabel: "Mode d'exercice",
+      modes: {
+        identify: '1. Nommer la case allumée',
+        locate: '2. Toucher la note demandée',
+        interval_id: "3. Nommer l'intervalle (depuis fondamentale)",
+        interval_loc: "4. Toucher l'intervalle demandé",
+        interval_map: "5. Carte des intervalles (autour d'une F)",
+        explore: '6. Exploration libre'
+      },
+      tuningLabel: 'Accordage',
+      tunings: {
+        std: 'Standard (E A D G B E)',
+        openE: 'Open E (E B E G# B E)',
+        dadgad: 'DADGAD (D A D G A D)',
+        dropD: 'Drop D (D A D G B E)'
+      },
+      fretsLabel: 'Cases (Min - Max)',
+      fretsTo: 'à',
+      accNotationLabel: 'Options & Notation',
+      soundLabel: 'Son',
+      proximityLabel: '±4 cases',
+      notationEn: 'C D E F G A B',
+      notationFr: 'Do Ré Mi Fa Sol La Si',
+      stringsLabel: 'Cordes actives (1 = Aiguë, 6 = Grave)',
+      scoreLabel: 'Score :',
+      streakLabel: 'Série :',
+      avgLabel: 'Moy :',
+      avgEmpty: '-',
+      avgUnit: 's',
+      resetBtn: 'RAZ',
+      openNutLabel: 'Vide',
+      explorePrompt: 'Mode exploration : notes affichées sur la zone active.',
+      mapPrompt: (rootName, s, f, warpInfo) => `Fondamentale <span class="root-note">${rootName}</span> (Corde ${s}, Case ${f}) — clique ailleurs pour déplacer F${warpInfo}`,
+      mapWarpTag: (pairs) => ` <span style="font-size:0.8rem;color:#94a3b8;font-weight:500;">| Décalage corde : ${pairs}</span>`,
+      mapDisplayIntervals: 'Affichage : Intervalles',
+      mapDisplayNotes: 'Affichage : Notes',
+      mapLinesLabel: 'Tracés',
+      mapLabels: {
+        octaves: 'Octaves',
+        fifth: '5J',
+        maj3: '3M',
+        min3: 'm3',
+        fourth: '4J',
+        min7: '7m',
+        maj7: '7M'
+      },
+      rootShort: 'F',
+      noStringErr: 'Sélectionne au moins une corde.',
+      noNoteErr: 'Aucune note disponible avec ces filtres.',
+      widenIntervalErr: 'Élargis la plage de cases ou de cordes pour les intervalles.',
+      askNotePrompt: (s, f) => `Quelle note ? <span style="font-size:0.9rem;color:var(--muted)">(Corde ${s}, Case ${f})</span>`,
+      touchNotePrompt: (noteName, s, openNote) => `Touche <span class="highlight">${noteName}</span> sur la <span class="highlight">corde ${s}</span> <span style="font-size:0.88rem;color:var(--muted)">(${openNote})</span>`,
+      askIntervalPrompt: (rootName) => `Intervalle de <span class="root-note">F (${rootName})</span> à <span class="highlight">?</span> ?`,
+      touchIntervalPrompt: (ivName, ivShort, rootName) => `Touche un(e) <span class="highlight">${ivName} (${ivShort})</span> depuis <span class="root-note">F (${rootName})</span>`,
+      intervalNames: {
+        1: '2de mineure', 2: '2de majeure', 3: '3ce mineure', 4: '3ce majeure',
+        5: '4te juste', 6: 'Quinte dim / Trit.', 7: '5te juste', 8: '6te mineure',
+        9: '6te majeure', 10: '7ème mineure', 11: '7ème majeure'
+      }
+    },
+    en: {
+      pageTitle: 'Guitar Fretboard — Notes & Intervals',
+      heading: 'Guitar Fretboard — Notes & Intervals',
+      settingsOpen: 'Settings ▾',
+      settingsClose: 'Settings ▴',
+      modeLabel: 'Exercise Mode',
+      modes: {
+        identify: '1. Name the highlighted fret',
+        locate: '2. Tap the requested note',
+        interval_id: '3. Name the interval (from root)',
+        interval_loc: '4. Tap the requested interval',
+        interval_map: '5. Interval map (around a Root)',
+        explore: '6. Free exploration'
+      },
+      tuningLabel: 'Tuning',
+      tunings: {
+        std: 'Standard (E A D G B E)',
+        openE: 'Open E (E B E G# B E)',
+        dadgad: 'DADGAD (D A D G A D)',
+        dropD: 'Drop D (D A D G B E)'
+      },
+      fretsLabel: 'Frets (Min - Max)',
+      fretsTo: 'to',
+      accNotationLabel: 'Options & Notation',
+      soundLabel: 'Sound',
+      proximityLabel: '±4 frets',
+      notationEn: 'C D E F G A B',
+      notationFr: 'Do Ré Mi Fa Sol La Si',
+      stringsLabel: 'Active strings (1 = High, 6 = Low)',
+      scoreLabel: 'Score:',
+      streakLabel: 'Streak:',
+      avgLabel: 'Avg:',
+      avgEmpty: '-',
+      avgUnit: 's',
+      resetBtn: 'Reset',
+      openNutLabel: 'Open',
+      explorePrompt: 'Exploration mode: notes shown across the active range.',
+      mapPrompt: (rootName, s, f, warpInfo) => `Root <span class="root-note">${rootName}</span> (String ${s}, Fret ${f}) — tap anywhere to move R${warpInfo}`,
+      mapWarpTag: (pairs) => ` <span style="font-size:0.8rem;color:#94a3b8;font-weight:500;">| String shift: ${pairs}</span>`,
+      mapDisplayIntervals: 'View: Intervals',
+      mapDisplayNotes: 'View: Notes',
+      mapLinesLabel: 'Shapes',
+      mapLabels: {
+        octaves: 'Octaves',
+        fifth: 'P5',
+        maj3: 'M3',
+        min3: 'm3',
+        fourth: 'P4',
+        min7: 'm7',
+        maj7: 'M7'
+      },
+      rootShort: 'R',
+      noStringErr: 'Select at least one string.',
+      noNoteErr: 'No notes available with these filters.',
+      widenIntervalErr: 'Widen fret or string range for intervals.',
+      askNotePrompt: (s, f) => `Which note? <span style="font-size:0.9rem;color:var(--muted)">(String ${s}, Fret ${f})</span>`,
+      touchNotePrompt: (noteName, s, openNote) => `Tap <span class="highlight">${noteName}</span> on <span class="highlight">string ${s}</span> <span style="font-size:0.88rem;color:var(--muted)">(${openNote})</span>`,
+      askIntervalPrompt: (rootName) => `Interval from <span class="root-note">R (${rootName})</span> to <span class="highlight">?</span>?`,
+      touchIntervalPrompt: (ivName, ivShort, rootName) => `Tap a <span class="highlight">${ivName} (${ivShort})</span> from <span class="root-note">R (${rootName})</span>`,
+      intervalNames: {
+        1: 'Minor 2nd', 2: 'Major 2nd', 3: 'Minor 3rd', 4: 'Major 3rd',
+        5: 'Perfect 4th', 6: 'Tritone', 7: 'Perfect 5th', 8: 'Minor 6th',
+        9: 'Major 6th', 10: 'Minor 7th', 11: 'Major 7th'
+      }
+    },
+    de: {
+      pageTitle: 'Gitarrengriffbrett — Noten & Intervalle',
+      heading: 'Gitarrengriffbrett — Noten & Intervalle',
+      settingsOpen: 'Einstellungen ▾',
+      settingsClose: 'Einstellungen ▴',
+      modeLabel: 'Übungsmodus',
+      modes: {
+        identify: '1. Markierten Bund benennen',
+        locate: '2. Gesuchten Ton antippen',
+        interval_id: '3. Intervall benennen (ab Grundton)',
+        interval_loc: '4. Gesuchtes Intervall antippen',
+        interval_map: '5. Intervallkarte (rund um Grundton)',
+        explore: '6. Freies Erkunden'
+      },
+      tuningLabel: 'Stimmung',
+      tunings: {
+        std: 'Standard (E A D G B E)',
+        openE: 'Open E (E B E G# B E)',
+        dadgad: 'DADGAD (D A D G A D)',
+        dropD: 'Drop D (D A D G B E)'
+      },
+      fretsLabel: 'Bünde (Min - Max)',
+      fretsTo: 'bis',
+      accNotationLabel: 'Optionen & Notation',
+      soundLabel: 'Ton',
+      proximityLabel: '±4 Bünde',
+      notationEn: 'C D E F G A B',
+      notationFr: 'Do Ré Mi Fa Sol La Si',
+      stringsLabel: 'Aktive Saiten (1 = Hoch, 6 = Tief)',
+      scoreLabel: 'Punkte:',
+      streakLabel: 'Serie:',
+      avgLabel: 'Schnitt:',
+      avgEmpty: '-',
+      avgUnit: 's',
+      resetBtn: 'Reset',
+      openNutLabel: 'Leer',
+      explorePrompt: 'Erkundungsmodus: Noten im aktiven Bereich angezeigt.',
+      mapPrompt: (rootName, s, f, warpInfo) => `Grundton <span class="root-note">${rootName}</span> (Saite ${s}, Bund ${f}) — antippen zum Verschieben${warpInfo}`,
+      mapWarpTag: (pairs) => ` <span style="font-size:0.8rem;color:#94a3b8;font-weight:500;">| Saitenversatz: ${pairs}</span>`,
+      mapDisplayIntervals: 'Anzeige: Intervalle',
+      mapDisplayNotes: 'Anzeige: Noten',
+      mapLinesLabel: 'Formen',
+      mapLabels: {
+        octaves: 'Oktaven',
+        fifth: '5J',
+        maj3: '3M',
+        min3: 'm3',
+        fourth: '4J',
+        min7: '7m',
+        maj7: '7M'
+      },
+      rootShort: 'G',
+      noStringErr: 'Wähle mindestens eine Saite.',
+      noNoteErr: 'Keine Noten mit diesen Filtern verfügbar.',
+      widenIntervalErr: 'Erweitere Bund- oder Saitenbereich für Intervalle.',
+      askNotePrompt: (s, f) => `Welcher Ton? <span style="font-size:0.9rem;color:var(--muted)">(Saite ${s}, Bund ${f})</span>`,
+      touchNotePrompt: (noteName, s, openNote) => `Tippe <span class="highlight">${noteName}</span> auf <span class="highlight">Saite ${s}</span> <span style="font-size:0.88rem;color:var(--muted)">(${openNote})</span>`,
+      askIntervalPrompt: (rootName) => `Intervall von <span class="root-note">G (${rootName})</span> zu <span class="highlight">?</span>?`,
+      touchIntervalPrompt: (ivName, ivShort, rootName) => `Tippe <span class="highlight">${ivName} (${ivShort})</span> ab <span class="root-note">G (${rootName})</span>`,
+      intervalNames: {
+        1: 'Kleine Sekunde', 2: 'Große Sekunde', 3: 'Kleine Terz', 4: 'Große Terz',
+        5: 'Reine Quarte', 6: 'Tritonus', 7: 'Reine Quinte', 8: 'Kleine Sexte',
+        9: 'Große Sexte', 10: 'Kleine Septime', 11: 'Große Septime'
+      }
+    },
+    es: {
+      pageTitle: 'Diapasón de Guitarra — Notas e Intervalos',
+      heading: 'Diapasón de Guitarra — Notas e Intervalos',
+      settingsOpen: 'Ajustes ▾',
+      settingsClose: 'Ajustes ▴',
+      modeLabel: 'Modo de práctica',
+      modes: {
+        identify: '1. Nombrar el traste marcado',
+        locate: '2. Tocar la nota pedida',
+        interval_id: '3. Nombrar el intervalo (desde tónica)',
+        interval_loc: '4. Tocar el intervalo pedido',
+        interval_map: '5. Mapa de intervalos (alrededor de T)',
+        explore: '6. Exploración libre'
+      },
+      tuningLabel: 'Afinación',
+      tunings: {
+        std: 'Estándar (E A D G B E)',
+        openE: 'Open E (E B E G# B E)',
+        dadgad: 'DADGAD (D A D G A D)',
+        dropD: 'Drop D (D A D G B E)'
+      },
+      fretsLabel: 'Trastes (Mín - Máx)',
+      fretsTo: 'a',
+      accNotationLabel: 'Opciones y Notación',
+      soundLabel: 'Sonido',
+      proximityLabel: '±4 trastes',
+      notationEn: 'C D E F G A B',
+      notationFr: 'Do Ré Mi Fa Sol La Si',
+      stringsLabel: 'Cuerdas activas (1 = Aguda, 6 = Grave)',
+      scoreLabel: 'Puntos:',
+      streakLabel: 'Racha:',
+      avgLabel: 'Prom:',
+      avgEmpty: '-',
+      avgUnit: 's',
+      resetBtn: 'Reiniciar',
+      openNutLabel: 'Aire',
+      explorePrompt: 'Modo exploración: notas visibles en la zona activa.',
+      mapPrompt: (rootName, s, f, warpInfo) => `Tónica <span class="root-note">${rootName}</span> (Cuerda ${s}, Traste ${f}) — toca para mover T${warpInfo}`,
+      mapWarpTag: (pairs) => ` <span style="font-size:0.8rem;color:#94a3b8;font-weight:500;">| Desfase cuerda: ${pairs}</span>`,
+      mapDisplayIntervals: 'Vista: Intervalos',
+      mapDisplayNotes: 'Vista: Notas',
+      mapLinesLabel: 'Formas',
+      mapLabels: {
+        octaves: 'Octavas',
+        fifth: '5J',
+        maj3: '3M',
+        min3: 'm3',
+        fourth: '4J',
+        min7: '7m',
+        maj7: '7M'
+      },
+      rootShort: 'T',
+      noStringErr: 'Selecciona al menos una cuerda.',
+      noNoteErr: 'No hay notas disponibles con estos filtros.',
+      widenIntervalErr: 'Amplía el rango de trastes o cuerdas para intervalos.',
+      askNotePrompt: (s, f) => `¿Qué nota? <span style="font-size:0.9rem;color:var(--muted)">(Cuerda ${s}, Traste ${f})</span>`,
+      touchNotePrompt: (noteName, s, openNote) => `Toca <span class="highlight">${noteName}</span> en <span class="highlight">cuerda ${s}</span> <span style="font-size:0.88rem;color:var(--muted)">(${openNote})</span>`,
+      askIntervalPrompt: (rootName) => `¿Intervalo de <span class="root-note">T (${rootName})</span> a <span class="highlight">?</span>?`,
+      touchIntervalPrompt: (ivName, ivShort, rootName) => `Toca <span class="highlight">${ivName} (${ivShort})</span> desde <span class="root-note">T (${rootName})</span>`,
+      intervalNames: {
+        1: '2da menor', 2: '2da mayor', 3: '3ra menor', 4: '3ra mayor',
+        5: '4ta justa', 6: 'Tritono', 7: '5ta justa', 8: '6ta menor',
+        9: '6ta mayor', 10: '7ma menor', 11: '7ma mayor'
+      }
+    },
+    pt: {
+      pageTitle: 'Braço de Guitarra — Notas e Intervalos',
+      heading: 'Braço de Guitarra — Notas e Intervalos',
+      settingsOpen: 'Ajustes ▾',
+      settingsClose: 'Ajustes ▴',
+      modeLabel: 'Modo de prática',
+      modes: {
+        identify: '1. Nomear a casa marcada',
+        locate: '2. Tocar a nota solicitada',
+        interval_id: '3. Nomear o intervalo (a partir da tônica)',
+        interval_loc: '4. Tocar o intervalo solicitado',
+        interval_map: '5. Mapa de intervalos (em torno da T)',
+        explore: '6. Exploração livre'
+      },
+      tuningLabel: 'Afinação',
+      tunings: {
+        std: 'Padrão (E A D G B E)',
+        openE: 'Open E (E B E G# B E)',
+        dadgad: 'DADGAD (D A D G A D)',
+        dropD: 'Drop D (D A D G B E)'
+      },
+      fretsLabel: 'Casas (Mín - Máx)',
+      fretsTo: 'a',
+      accNotationLabel: 'Opções e Notação',
+      soundLabel: 'Som',
+      proximityLabel: '±4 casas',
+      notationEn: 'C D E F G A B',
+      notationFr: 'Do Ré Mi Fa Sol La Si',
+      stringsLabel: 'Cordas ativas (1 = Aguda, 6 = Grave)',
+      scoreLabel: 'Pontos:',
+      streakLabel: 'Sequência:',
+      avgLabel: 'Média:',
+      avgEmpty: '-',
+      avgUnit: 's',
+      resetBtn: 'Zerar',
+      openNutLabel: 'Solta',
+      explorePrompt: 'Modo exploração: notas exibidas na área ativa.',
+      mapPrompt: (rootName, s, f, warpInfo) => `Tônica <span class="root-note">${rootName}</span> (Corda ${s}, Casa ${f}) — toque para mover T${warpInfo}`,
+      mapWarpTag: (pairs) => ` <span style="font-size:0.8rem;color:#94a3b8;font-weight:500;">| Desvio corda: ${pairs}</span>`,
+      mapDisplayIntervals: 'Exibir: Intervalos',
+      mapDisplayNotes: 'Exibir: Notas',
+      mapLinesLabel: 'Formas',
+      mapLabels: {
+        octaves: 'Oitavas',
+        fifth: '5J',
+        maj3: '3M',
+        min3: 'm3',
+        fourth: '4J',
+        min7: '7m',
+        maj7: '7M'
+      },
+      rootShort: 'T',
+      noStringErr: 'Selecione pelo menos uma corda.',
+      noNoteErr: 'Nenhuma nota disponível com esses filtros.',
+      widenIntervalErr: 'Amplie a faixa de casas ou cordas para intervalos.',
+      askNotePrompt: (s, f) => `Qual nota? <span style="font-size:0.9rem;color:var(--muted)">(Corda ${s}, Casa ${f})</span>`,
+      touchNotePrompt: (noteName, s, openNote) => `Toque <span class="highlight">${noteName}</span> na <span class="highlight">corda ${s}</span> <span style="font-size:0.88rem;color:var(--muted)">(${openNote})</span>`,
+      askIntervalPrompt: (rootName) => `Intervalo de <span class="root-note">T (${rootName})</span> até <span class="highlight">?</span>?`,
+      touchIntervalPrompt: (ivName, ivShort, rootName) => `Toque <span class="highlight">${ivName} (${ivShort})</span> a partir de <span class="root-note">T (${rootName})</span>`,
+      intervalNames: {
+        1: '2da menor', 2: '2da maior', 3: '3ça menor', 4: '3ça maior',
+        5: '4ta justa', 6: 'Trítono', 7: '5ta justa', 8: '6ta menor',
+        9: '6ta maior', 10: '7ma menor', 11: '7ma maior'
+      }
+    }
+  };
+
+  function getLangPack() {
+    return UI_I18N[state.lang] || UI_I18N.fr;
+  }
+
+  function getIntervalDisplayName(semitones) {
+    const pack = getLangPack();
+    if (pack.intervalNames && pack.intervalNames[semitones]) {
+      return pack.intervalNames[semitones];
+    }
+    const base = INTERVALS.find(i => i.semitones === semitones);
+    return base ? base.name : `${semitones}st`;
+  }
+
+  function applyLanguageToStaticUI() {
+    const pack = getLangPack();
+    document.documentElement.lang = state.lang;
+    document.title = pack.pageTitle;
+    const h1 = document.querySelector('.header-bar h1');
+    if (h1) h1.textContent = pack.heading;
+
+    const labels = document.querySelectorAll('#controlsPanel .control-group > label.title');
+    if (labels[0]) labels[0].textContent = pack.modeLabel;
+    if (labels[1]) labels[1].textContent = pack.tuningLabel;
+    if (labels[2]) labels[2].textContent = pack.fretsLabel;
+    if (labels[3]) labels[3].textContent = pack.accNotationLabel;
+    if (labels[4]) labels[4].textContent = pack.stringsLabel;
+
+    const fretToSpan = document.querySelector('#minFret')?.nextElementSibling;
+    if (fretToSpan && fretToSpan.tagName === 'SPAN') {
+      fretToSpan.textContent = pack.fretsTo;
+    }
+
+    const soundCb = document.getElementById('soundEnabled');
+    if (soundCb && soundCb.parentElement) {
+      soundCb.parentElement.lastChild.textContent = ` ${pack.soundLabel}`;
+    }
+
+    const proxCb = document.getElementById('proximityOnly');
+    if (proxCb && proxCb.parentElement) {
+      proxCb.parentElement.lastChild.textContent = ` ${pack.proximityLabel}`;
+    }
+
+    const notationSel = document.getElementById('notationSelect');
+    if (notationSel && notationSel.options.length >= 2) {
+      notationSel.options[0].textContent = pack.notationEn;
+      notationSel.options[1].textContent = pack.notationFr;
+    }
+
+    const modeSel = document.getElementById('modeSelect');
+    if (modeSel) {
+      Array.from(modeSel.options).forEach(opt => {
+        if (pack.modes[opt.value]) opt.textContent = pack.modes[opt.value];
+      });
+    }
+
+    const tuningSel = document.getElementById('tuningSelect');
+    if (tuningSel && tuningSel.options.length >= 4) {
+      tuningSel.options[0].textContent = pack.tunings.std;
+      tuningSel.options[1].textContent = pack.tunings.openE;
+      tuningSel.options[2].textContent = pack.tunings.dadgad;
+      tuningSel.options[3].textContent = pack.tunings.dropD;
+    }
+
+    const statsSpans = document.querySelectorAll('.stats > span');
+    if (statsSpans[0] && statsSpans[0].firstChild) statsSpans[0].firstChild.textContent = `${pack.scoreLabel} `;
+    if (statsSpans[1] && statsSpans[1].firstChild) statsSpans[1].firstChild.textContent = `${pack.streakLabel} `;
+    if (statsSpans[2] && statsSpans[2].firstChild) statsSpans[2].firstChild.textContent = `${pack.avgLabel} `;
+
+    const resetBtn = document.getElementById('resetStatsBtn');
+    if (resetBtn) resetBtn.textContent = pack.resetBtn;
+
+    syncMenuButtons();
+    updateStatsUI();
+  }
+
+  function toggleStringActive(sIdx) {
+    const cb = document.querySelector(`#stringCheckboxes input[value="${sIdx}"]`);
+    if (cb) {
+      cb.checked = !cb.checked;
+      cb.dispatchEvent(new Event('change'));
+    } else {
+      if (state.activeStrings.includes(sIdx)) {
+        state.activeStrings = state.activeStrings.filter(x => x !== sIdx);
+      } else {
+        state.activeStrings = [...state.activeStrings, sIdx].sort((a, b) => a - b);
+      }
+      nextQuestion();
+    }
+  }
+
+  let state = {
+    lang: 'fr',
+    mode: 'identify',
+    tuning: [4, 11, 7, 2, 9, 4],
+    minFret: 0,
+    maxFret: 12,
+    includeAccidentals: false,
+    soundEnabled: true,
+    proximityOnly: true,
+    notation: 'en',
+    activeStrings: [0, 1, 2, 3, 4, 5],
+    currentTarget: null,
+    currentRoot: null,
+    // État spécifique au mode Carte des intervalles (mode 5)
+    mapRoot: { string: 5, fret: 5 }, // La (A) sur corde 6 case 5 par défaut
+    mapIntervals: [0, 7, 4],         // Octaves, Quintes justes, Tierces majeures actives par défaut
+    mapShowNotes: false,             // false = affiche R / 5J / 3M, true = affiche noms de notes
+    mapShowLines: true,              // trace les formes géométriques autour de F
+    score: 0,
+    total: 0,
+    streak: 0,
+    startTime: 0,
+    reactionTimes: [],
+    errorWeights: {},
+    slowWeights: {},
+    recentNotes: [],
+    isTransitioning: false
+  };
+
+  const noteButtonsEl = document.getElementById('noteButtonsContainer');
+  const promptEl = document.getElementById('promptText');
+
+  const boardLayer = document.getElementById('boardLayer');
+  const inlaysLayer = document.getElementById('inlaysLayer');
+  const fretsLayer = document.getElementById('fretsLayer');
+  const stringsLayer = document.getElementById('stringsLayer');
+  const shapesLayer = document.getElementById('shapesLayer');
+  const hitTargetsLayer = document.getElementById('hitTargetsLayer');
+  const markersLayer = document.getElementById('markersLayer');
+  const labelsLayer = document.getElementById('labelsLayer');
+
+  function svgEl(tag, attrs = {}) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      el.setAttribute(k, v);
+    }
+    return el;
+  }
+
+  function computeFretPositions() {
+    const weights = [];
+    let sum = 0;
+    for (let f = 1; f <= TOTAL_FRETS; f++) {
+      const w = Math.pow(0.956, f - 1);
+      weights.push(w);
+      sum += w;
+    }
+
+    const xPositions = [BOARD_X];
+    let currentX = BOARD_X;
+    for (let f = 0; f < TOTAL_FRETS; f++) {
+      currentX += (weights[f] / sum) * FRET_AREA_W;
+      xPositions.push(currentX);
+    }
+    return xPositions;
+  }
+
+  const FRET_X = computeFretPositions();
+
+  function getCellBounds(fret) {
+    if (fret === 0) {
+      return {
+        x1: BOARD_X - OPEN_COL_W,
+        x2: BOARD_X,
+        centerX: BOARD_X - OPEN_COL_W / 2
+      };
+    }
+    const x1 = FRET_X[fret - 1];
+    const x2 = FRET_X[fret];
+    return {
+      x1,
+      x2,
+      centerX: (x1 + x2) / 2
+    };
+  }
+
+  function getStringY(stringIdx) {
+    const topPad = 22;
+    const bottomPad = 22;
+    const usableH = BOARD_H - topPad - bottomPad;
+    return BOARD_Y + topPad + (stringIdx / (STRING_COUNT - 1)) * usableH;
+  }
+
+  // Synthèse sonore type corde de guitare pincée (Web Audio API, sans dépendance externe)
+  let audioCtx = null;
+
+  function ensureAudioContext() {
+    if (!state.soundEnabled) return null;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  const BASE_OPEN_MIDI = [64, 59, 55, 50, 45, 40];
+  const STANDARD_TUNING = [4, 11, 7, 2, 9, 4];
+
+  function getStringMidi(stringIdx, fret) {
+    const standardNote = STANDARD_TUNING[stringIdx];
+    const currentOpenNote = state.tuning[stringIdx];
+    let tuningOffset = (currentOpenNote - standardNote + 12) % 12;
+    if (tuningOffset > 6) tuningOffset -= 12;
+    return BASE_OPEN_MIDI[stringIdx] + tuningOffset + fret;
+  }
+
+  function midiToFreq(midi) {
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  function playPluckedNote(stringIdx, fret, duration = 1.25) {
+    if (!state.soundEnabled) return;
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const midi = getStringMidi(stringIdx, fret);
+    const freq = midiToFreq(midi);
+
+    const stringFactor = 1 + (stringIdx * 0.08);
+    const dur = duration * stringFactor;
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.0001, now);
+    masterGain.gain.linearRampToValueAtTime(0.28, now + 0.012);
+    masterGain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    const startCutoff = Math.min(9000, Math.max(850, freq * (7.5 - stringIdx * 0.5)));
+    filter.frequency.setValueAtTime(startCutoff, now);
+    filter.frequency.exponentialRampToValueAtTime(Math.max(240, freq * 1.4), now + dur * 0.75);
+    filter.Q.setValueAtTime(1.1, now);
+
+    const osc1 = ctx.createOscillator();
+    osc1.type = 'triangle';
+    osc1.frequency.setValueAtTime(freq, now);
+
+    const osc2 = ctx.createOscillator();
+    osc2.type = 'sawtooth';
+    osc2.frequency.setValueAtTime(freq, now);
+
+    const osc2Gain = ctx.createGain();
+    osc2Gain.gain.setValueAtTime(0.24, now);
+    osc2Gain.gain.exponentialRampToValueAtTime(0.01, now + dur * 0.45);
+
+    const pluckOsc = ctx.createOscillator();
+    pluckOsc.type = 'sine';
+    pluckOsc.frequency.setValueAtTime(freq * 2, now);
+    pluckOsc.frequency.exponentialRampToValueAtTime(freq, now + 0.035);
+
+    const pluckGain = ctx.createGain();
+    pluckGain.gain.setValueAtTime(0.14, now);
+    pluckGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+
+    osc1.connect(filter);
+    osc2.connect(osc2Gain);
+    osc2Gain.connect(filter);
+    pluckOsc.connect(pluckGain);
+    pluckGain.connect(filter);
+
+    filter.connect(masterGain);
+    masterGain.connect(ctx.destination);
+
+    osc1.start(now);
+    osc2.start(now);
+    pluckOsc.start(now);
+
+    osc1.stop(now + dur + 0.05);
+    osc2.stop(now + dur + 0.05);
+    pluckOsc.stop(now + 0.06);
+  }
+
+  function getNoteName(index) {
+    const arr = state.notation === 'en' ? NOTES_EN : NOTES_FR;
+    return arr[((index % 12) + 12) % 12];
+  }
+
+  function getNoteAt(stringIdx, fret) {
+    return (state.tuning[stringIdx] + fret) % 12;
+  }
+
+  function getSemitoneDiff(rootNoteIdx, noteIdx) {
+    return (((noteIdx - rootNoteIdx) % 12) + 12) % 12;
+  }
+
+  // Détecte les paires de cordes voisines dont l'intervalle n'est pas de 5 demi-tons (ex: G -> B = 4 st en standard)
+  function getNonFourthStringPairs() {
+    const pairs = [];
+    for (let s = 5; s >= 1; s--) {
+      const lowNote = state.tuning[s];
+      const highNote = state.tuning[s - 1];
+      const diff = (((highNote - lowNote) % 12) + 12) % 12;
+      if (diff !== 5) {
+        const shift = 5 - diff; // +1 case si tierce majeure (4 st), +2 si seconde majeure (3 st), etc.
+        const sign = shift > 0 ? `+${shift}` : `${shift}`;
+        pairs.push({
+          lowString: s,
+          highString: s - 1,
+          diff,
+          shift,
+          label: `${getNoteName(lowNote)}→${getNoteName(highNote)} (${sign})`
+        });
+      }
+    }
+    return pairs;
+  }
+
+  function renderFretboard() {
+    boardLayer.innerHTML = '';
+    inlaysLayer.innerHTML = '';
+    fretsLayer.innerHTML = '';
+    stringsLayer.innerHTML = '';
+    shapesLayer.innerHTML = '';
+    hitTargetsLayer.innerHTML = '';
+    markersLayer.innerHTML = '';
+    labelsLayer.innerHTML = '';
+
+    const rightEdge = FRET_X[TOTAL_FRETS];
+    const leftEdge = BOARD_X - OPEN_COL_W;
+
+    boardLayer.appendChild(svgEl('rect', {
+      x: leftEdge,
+      y: BOARD_Y,
+      width: OPEN_COL_W,
+      height: BOARD_H,
+      rx: 4,
+      fill: 'url(#openNutZoneGrad)',
+      stroke: '#282e42',
+      'stroke-width': 1.5
+    }));
+
+    boardLayer.appendChild(svgEl('rect', {
+      x: BOARD_X,
+      y: BOARD_Y,
+      width: rightEdge - BOARD_X,
+      height: BOARD_H,
+      rx: 3,
+      fill: 'url(#nightBoardGrad)',
+      stroke: '#090706',
+      'stroke-width': 2
+    }));
+
+    // En mode Carte des intervalles, léger surlignage entre les cordes non accordées à la quarte (ex: G et B)
+    if (state.mode === 'interval_map') {
+      const nonFourthPairs = getNonFourthStringPairs();
+      nonFourthPairs.forEach(pair => {
+        const yHigh = getStringY(pair.highString);
+        const yLow = getStringY(pair.lowString);
+        const bandY = Math.min(yHigh, yLow);
+        const bandH = Math.abs(yLow - yHigh);
+        boardLayer.appendChild(svgEl('rect', {
+          x: leftEdge + 2,
+          y: bandY,
+          width: rightEdge - leftEdge - 2,
+          height: bandH,
+          fill: 'rgba(56, 189, 248, 0.08)'
+        }));
+      });
+    }
+
+    INLAY_FRETS.forEach(f => {
+      const { centerX } = getCellBounds(f);
+      if (f === 12) {
+        [getStringY(1) + (getStringY(2) - getStringY(1)) * 0.5,
+         getStringY(3) + (getStringY(4) - getStringY(3)) * 0.5].forEach(cy => {
+          inlaysLayer.appendChild(svgEl('circle', {
+            cx: centerX,
+            cy,
+            r: 7,
+            fill: 'url(#nightInlayGrad)',
+            stroke: '#475569',
+            'stroke-width': 0.9
+          }));
+        });
+      } else {
+        const cy = BOARD_Y + BOARD_H / 2;
+        inlaysLayer.appendChild(svgEl('circle', {
+          cx: centerX,
+          cy,
+          r: 7.5,
+          fill: 'url(#nightInlayGrad)',
+          stroke: '#475569',
+          'stroke-width': 0.9
+        }));
+      }
+    });
+
+    fretsLayer.appendChild(svgEl('rect', {
+      x: BOARD_X - 4.5,
+      y: BOARD_Y - 1,
+      width: 7,
+      height: BOARD_H + 2,
+      rx: 1.5,
+      fill: 'url(#nutBoneGrad)'
+    }));
+
+    for (let f = 1; f <= TOTAL_FRETS; f++) {
+      const fx = FRET_X[f];
+      const fretW = Math.max(2.6, 4.4 - f * 0.08);
+      fretsLayer.appendChild(svgEl('rect', {
+        x: fx - fretW / 2,
+        y: BOARD_Y,
+        width: fretW,
+        height: BOARD_H,
+        rx: 1,
+        fill: 'url(#fretMetalGrad)'
+      }));
+    }
+
+    for (let s = 0; s < STRING_COUNT; s++) {
+      const sy = getStringY(s);
+      stringsLayer.appendChild(svgEl('line', {
+        x1: leftEdge + 2,
+        y1: sy + 1,
+        x2: rightEdge,
+        y2: sy + 1,
+        stroke: STRING_OUTLINES[s],
+        'stroke-width': STRING_THICKNESS[s] + 2.2,
+        'stroke-linecap': 'round'
+      }));
+
+      stringsLayer.appendChild(svgEl('line', {
+        x1: leftEdge + 2,
+        y1: sy,
+        x2: rightEdge,
+        y2: sy,
+        stroke: STRING_COLORS[s],
+        'stroke-width': STRING_THICKNESS[s],
+        'stroke-linecap': 'round'
+      }));
+    }
+
+    const rowH = BOARD_H / STRING_COUNT;
+
+    for (let s = 0; s < STRING_COUNT; s++) {
+      const sy = getStringY(s);
+      const cellY = BOARD_Y + s * rowH;
+      const isStringActive = state.activeStrings.includes(s);
+
+      if (!isStringActive) {
+        const muteGroup = svgEl('g', {
+          class: 'string-mute-badge',
+          style: 'cursor: pointer;'
+        });
+        const badgeX = BOARD_X - OPEN_COL_W - 12;
+        muteGroup.appendChild(svgEl('circle', {
+          cx: badgeX,
+          cy: sy,
+          r: 8.5,
+          fill: 'rgba(239, 68, 68, 0.22)',
+          stroke: '#ef4444',
+          'stroke-width': 1.3
+        }));
+        const muteText = svgEl('text', {
+          x: badgeX,
+          y: sy + 3.5,
+          'text-anchor': 'middle',
+          fill: '#f87171',
+          'font-size': '10',
+          'font-weight': '800'
+        });
+        muteText.textContent = '✕';
+        muteGroup.appendChild(muteText);
+        muteGroup.addEventListener('click', () => toggleStringActive(s));
+        markersLayer.appendChild(muteGroup);
+      }
+
+      for (let f = 0; f <= TOTAL_FRETS; f++) {
+        const { x1, x2, centerX } = getCellBounds(f);
+        const w = x2 - x1;
+        const isFretActive = f >= state.minFret && f <= state.maxFret;
+        const isActive = isStringActive && isFretActive;
+
+        const hitGroup = svgEl('g', {
+          class: `fret-hit ${isActive ? '' : 'inactive'}`
+        });
+
+        hitGroup.appendChild(svgEl('rect', {
+          x: x1,
+          y: cellY,
+          width: w,
+          height: rowH,
+          fill: 'transparent'
+        }));
+
+        hitGroup.addEventListener('click', () => handleFretClick(s, f));
+        hitTargetsLayer.appendChild(hitGroup);
+
+        const g = svgEl('g', {
+          id: `marker-${s}-${f}`,
+          class: 'marker-group',
+          opacity: '0'
+        });
+
+        const circle = svgEl('circle', {
+          cx: centerX,
+          cy: sy,
+          r: 13.5,
+          fill: '#272c3a',
+          stroke: '#ffffff',
+          'stroke-width': 1.6
+        });
+
+        const text = svgEl('text', {
+          x: centerX,
+          y: sy + 4.5,
+          'text-anchor': 'middle',
+          fill: '#ffffff',
+          'font-size': '11.5',
+          'font-weight': '700'
+        });
+
+        g.appendChild(circle);
+        g.appendChild(text);
+        markersLayer.appendChild(g);
+
+        if (state.mode === 'explore' && isActive) {
+          const noteIdx = getNoteAt(s, f);
+          if (state.includeAccidentals || NATURAL_INDICES.includes(noteIdx)) {
+            setMarkerStyle(s, f, 'revealed', getNoteName(noteIdx));
+          }
+        }
+      }
+    }
+
+    for (let f = 0; f <= TOTAL_FRETS; f++) {
+      const { centerX } = getCellBounds(f);
+      const isRepere = INLAY_FRETS.includes(f);
+      const label = svgEl('text', {
+        x: centerX,
+        y: BOARD_Y + BOARD_H + 26,
+        'text-anchor': 'middle',
+        fill: isRepere ? '#f59e0b' : '#9aa2b8',
+        'font-size': f === 0 ? '11' : '12.5',
+        'font-weight': isRepere ? '700' : '500'
+      });
+      label.textContent = f === 0 ? getLangPack().openNutLabel : f;
+      labelsLayer.appendChild(label);
+    }
+
+    if (state.mode === 'interval_map') {
+      renderIntervalMap();
+    }
+  }
+
+  function renderIntervalMap() {
+    shapesLayer.innerHTML = '';
+    const pack = getLangPack();
+
+    if (state.activeStrings.length === 0) {
+      promptEl.innerHTML = `<span style="color:var(--error)">${pack.noStringErr}</span>`;
+      return;
+    }
+
+    // S'assure que mapRoot est sur une corde et une case actives
+    let root = state.mapRoot;
+    if (!root || !state.activeStrings.includes(root.string) || root.fret < state.minFret || root.fret > state.maxFret) {
+      const fallbackS = state.activeStrings[state.activeStrings.length - 1];
+      const fallbackF = Math.min(Math.max(5, state.minFret), state.maxFret);
+      root = { string: fallbackS, fret: fallbackF };
+      state.mapRoot = root;
+    }
+
+    const rootNoteIdx = getNoteAt(root.string, root.fret);
+    const rootNoteName = getNoteName(rootNoteIdx);
+
+    // Collecte toutes les occurrences d'octaves (semitones === 0) dans la zone active
+    const octaveAnchors = [];
+    const activeNodes = [];
+
+    state.activeStrings.forEach(s => {
+      for (let f = state.minFret; f <= state.maxFret; f++) {
+        const noteIdx = getNoteAt(s, f);
+        const diff = getSemitoneDiff(rootNoteIdx, noteIdx);
+        const isPrimaryRoot = (s === root.string && f === root.fret);
+
+        if (isPrimaryRoot) {
+          octaveAnchors.push({ string: s, fret: f, isPrimary: true });
+          activeNodes.push({ string: s, fret: f, semitones: 0, noteIdx, isPrimary: true });
+        } else if (state.mapIntervals.includes(diff)) {
+          if (diff === 0) {
+            octaveAnchors.push({ string: s, fret: f, isPrimary: false });
+          }
+          activeNodes.push({ string: s, fret: f, semitones: diff, noteIdx, isPrimary: false });
+        }
+      }
+    });
+
+    // Trace les formes géométriques (liaisons locales <= 4 cases depuis chaque fondamentale/octave)
+    if (state.mapShowLines) {
+      octaveAnchors.forEach(anchor => {
+        const aX = getCellBounds(anchor.fret).centerX;
+        const aY = getStringY(anchor.string);
+
+        activeNodes.forEach(node => {
+          if (node.string === anchor.string && node.fret === anchor.fret) return;
+          const fretDist = Math.abs(node.fret - anchor.fret);
+          const stringDist = Math.abs(node.string - anchor.string);
+
+          // Liaisons courtes pour faire ressortir les doigtés (power chord, triade, octave)
+          const isLocalInterval = node.semitones !== 0 && fretDist <= 4 && stringDist <= 3;
+          const isOctaveShape = node.semitones === 0 && fretDist <= 4 && stringDist >= 2 && stringDist <= 3;
+
+          if (isLocalInterval || isOctaveShape) {
+            const nX = getCellBounds(node.fret).centerX;
+            const nY = getStringY(node.string);
+            const st = INTERVAL_STYLES[node.semitones] || INTERVAL_STYLES[7];
+
+            shapesLayer.appendChild(svgEl('line', {
+              x1: aX,
+              y1: aY,
+              x2: nX,
+              y2: nY,
+              stroke: st.line,
+              'stroke-width': anchor.isPrimary ? '2.4' : '1.5',
+              'stroke-dasharray': node.semitones === 0 ? '4,3' : 'none',
+              opacity: anchor.isPrimary ? '0.85' : '0.45',
+              'stroke-linecap': 'round'
+            }));
+          }
+        });
+      });
+    }
+
+    // Affiche chaque marqueur coloré par fonction harmonique
+    activeNodes.forEach(node => {
+      const st = INTERVAL_STYLES[node.semitones] || INTERVAL_STYLES[7];
+      const ivObj = INTERVALS.find(i => i.semitones === node.semitones);
+      const shortLabel = node.semitones === 0
+        ? pack.rootShort
+        : (pack.mapLabels[MAP_FILTER_ITEMS.find(m => m.semitones === node.semitones)?.labelKey] || ivObj?.short || `${node.semitones}`);
+
+      const displayLabel = state.mapShowNotes ? getNoteName(node.noteIdx) : shortLabel;
+      setCustomMarkerStyle(
+        node.string,
+        node.fret,
+        displayLabel,
+        st.fill,
+        node.isPrimary ? '#ffffff' : st.stroke,
+        st.text,
+        node.isPrimary ? 15 : 13,
+        node.isPrimary ? '2.8' : '1.8'
+      );
+    });
+
+    const nonFourth = getNonFourthStringPairs();
+    const warpText = nonFourth.length > 0
+      ? pack.mapWarpTag(nonFourth.map(p => p.label).join(', '))
+      : '';
+    promptEl.innerHTML = pack.mapPrompt(rootNoteName, root.string + 1, root.fret, warpText);
+  }
+
+  function setCustomMarkerStyle(s, f, labelText, fill, stroke, textColor, radius = 13.5, strokeWidth = '1.8') {
+    const g = document.getElementById(`marker-${s}-${f}`);
+    if (!g) return;
+    const circle = g.querySelector('circle');
+    const text = g.querySelector('text');
+
+    g.setAttribute('opacity', '1');
+    text.textContent = labelText;
+    circle.setAttribute('r', radius);
+    circle.setAttribute('fill', fill);
+    circle.setAttribute('stroke', stroke);
+    circle.setAttribute('stroke-width', strokeWidth);
+    text.setAttribute('fill', textColor);
+  }
+
+  function setMarkerStyle(s, f, styleType, labelText = '') {
+    const g = document.getElementById(`marker-${s}-${f}`);
+    if (!g) return;
+    const circle = g.querySelector('circle');
+    const text = g.querySelector('text');
+
+    if (styleType === 'hidden') {
+      g.setAttribute('opacity', '0');
+      text.textContent = '';
+      return;
+    }
+
+    g.setAttribute('opacity', '1');
+    circle.setAttribute('r', 13.5);
+    text.textContent = labelText;
+
+    if (styleType === 'target') {
+      circle.setAttribute('fill', '#f59e0b');
+      circle.setAttribute('stroke', '#fffbeb');
+      circle.setAttribute('stroke-width', '2.2');
+      text.setAttribute('fill', '#090a0e');
+    } else if (styleType === 'root') {
+      circle.setAttribute('fill', '#0284c7');
+      circle.setAttribute('stroke', '#e0f2fe');
+      circle.setAttribute('stroke-width', '2.2');
+      text.setAttribute('fill', '#ffffff');
+    } else if (styleType === 'revealed') {
+      circle.setAttribute('fill', '#171b26');
+      circle.setAttribute('stroke', '#cbd5e1');
+      circle.setAttribute('stroke-width', '1.5');
+      text.setAttribute('fill', '#f8fafc');
+    } else if (styleType === 'correct') {
+      circle.setAttribute('fill', '#10b981');
+      circle.setAttribute('stroke', '#ecfdf5');
+      circle.setAttribute('stroke-width', '2.2');
+      text.setAttribute('fill', '#ffffff');
+    } else if (styleType === 'wrong') {
+      circle.setAttribute('fill', '#ef4444');
+      circle.setAttribute('stroke', '#fef2f2');
+      circle.setAttribute('stroke-width', '2.2');
+      text.setAttribute('fill', '#ffffff');
+    }
+  }
+
+  function renderAnswerButtons() {
+    noteButtonsEl.innerHTML = '';
+    noteButtonsEl.className = 'note-buttons';
+    const pack = getLangPack();
+
+    if (state.mode === 'identify') {
+      if (state.includeAccidentals) {
+        noteButtonsEl.classList.add('with-accidentals');
+      }
+      const indices = state.includeAccidentals
+        ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        : NATURAL_INDICES;
+
+      indices.forEach(idx => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'note-btn';
+        btn.textContent = getNoteName(idx);
+        btn.dataset.noteIndex = idx;
+        btn.addEventListener('click', () => handleNoteGuess(idx, btn));
+        noteButtonsEl.appendChild(btn);
+      });
+    } else if (state.mode === 'interval_id') {
+      noteButtonsEl.classList.add('interval-grid');
+      INTERVALS.forEach(iv => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'note-btn';
+        btn.title = getIntervalDisplayName(iv.semitones);
+        btn.innerHTML = `${iv.short} <span style="font-size:0.72rem;color:var(--muted);font-weight:500;">(${iv.semitones})</span>`;
+        btn.dataset.semitones = iv.semitones;
+        btn.addEventListener('click', () => handleIntervalGuess(iv.semitones, btn));
+        noteButtonsEl.appendChild(btn);
+      });
+    } else if (state.mode === 'interval_map') {
+      noteButtonsEl.className = 'map-toolbar';
+
+      // Boutons filtres d'intervalles autour de la fondamentale
+      MAP_FILTER_ITEMS.forEach(item => {
+        const isActive = state.mapIntervals.includes(item.semitones);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `map-chip ${isActive ? 'active' : ''}`;
+        btn.style.setProperty('--chip-color', item.color);
+        const label = pack.mapLabels[item.labelKey] || item.short;
+        btn.innerHTML = `<span class="dot" style="background:${item.color}"></span>${label}`;
+        btn.addEventListener('click', () => {
+          if (state.mapIntervals.includes(item.semitones)) {
+            state.mapIntervals = state.mapIntervals.filter(x => x !== item.semitones);
+          } else {
+            state.mapIntervals = [...state.mapIntervals, item.semitones];
+          }
+          renderAnswerButtons();
+          renderFretboard();
+        });
+        noteButtonsEl.appendChild(btn);
+      });
+
+      // Bouton bascule Tracés géométriques
+      const linesBtn = document.createElement('button');
+      linesBtn.type = 'button';
+      linesBtn.className = `map-chip ${state.mapShowLines ? 'active' : ''}`;
+      linesBtn.style.setProperty('--chip-color', '#cbd5e1');
+      linesBtn.textContent = pack.mapLinesLabel;
+      linesBtn.addEventListener('click', () => {
+        state.mapShowLines = !state.mapShowLines;
+        renderAnswerButtons();
+        renderFretboard();
+      });
+      noteButtonsEl.appendChild(linesBtn);
+
+      // Bouton bascule Intervalles <-> Notes réelles
+      const modeToggleBtn = document.createElement('button');
+      modeToggleBtn.type = 'button';
+      modeToggleBtn.className = 'map-chip toggle-mode';
+      modeToggleBtn.textContent = state.mapShowNotes ? pack.mapDisplayNotes : pack.mapDisplayIntervals;
+      modeToggleBtn.addEventListener('click', () => {
+        state.mapShowNotes = !state.mapShowNotes;
+        renderAnswerButtons();
+        renderFretboard();
+      });
+      noteButtonsEl.appendChild(modeToggleBtn);
+    }
+  }
+
+  function rememberNote(noteIndex) {
+    if (typeof noteIndex !== 'number') return;
+    state.recentNotes.push(noteIndex);
+    if (state.recentNotes.length > 2) {
+      state.recentNotes.shift();
+    }
+  }
+
+  function filterAvoidingRecentNotes(items, getNoteIdxFn) {
+    if (!items || items.length === 0 || state.recentNotes.length === 0) {
+      return items;
+    }
+    const recentSet = new Set(state.recentNotes);
+    const filtered = items.filter(item => !recentSet.has(getNoteIdxFn(item)));
+    if (filtered.length > 0) return filtered;
+
+    const lastNote = state.recentNotes[state.recentNotes.length - 1];
+    const withoutLast = items.filter(item => getNoteIdxFn(item) !== lastNote);
+    return withoutLast.length > 0 ? withoutLast : items;
+  }
+
+  function getErrorKey(mode, payload) {
+    if (mode === 'identify') {
+      return `id:note:${payload.noteIndex}`;
+    }
+    if (mode === 'locate') {
+      return `loc:s${payload.string}:n${payload.noteIndex}`;
+    }
+    if (mode === 'interval_id') {
+      return `iv_id:st${payload.semitones}`;
+    }
+    if (mode === 'interval_loc') {
+      return `iv_loc:st${payload.semitones}`;
+    }
+    return '';
+  }
+
+  function bumpErrorWeight(key) {
+    if (!key) return;
+    const current = state.errorWeights[key] || 0;
+    state.errorWeights[key] = Math.min(8, current + 2.5);
+  }
+
+  function decayErrorWeight(key) {
+    if (!key || !state.errorWeights[key]) return;
+    state.errorWeights[key] = Math.max(0, state.errorWeights[key] - 1);
+    if (state.errorWeights[key] === 0) {
+      delete state.errorWeights[key];
+    }
+  }
+
+  function updateSpeedWeight(key, elapsedSec) {
+    if (!key) return;
+    const slowThreshold = 3.2;
+    const current = state.slowWeights[key] || 0;
+    if (elapsedSec > slowThreshold) {
+      const excess = Math.min(4.5, (elapsedSec - slowThreshold) * 0.9);
+      state.slowWeights[key] = Math.min(6, current + excess);
+    } else if (current > 0) {
+      state.slowWeights[key] = Math.max(0, current - 0.8);
+      if (state.slowWeights[key] === 0) {
+        delete state.slowWeights[key];
+      }
+    }
+  }
+
+  function pickWeightedItem(items, keyFn) {
+    if (!items || items.length === 0) return null;
+    const weights = items.map(item => {
+      const k = keyFn(item);
+      const errBonus = state.errorWeights[k] || 0;
+      const slowBonus = state.slowWeights[k] || 0;
+      return 1 + errBonus * 2.2 + slowBonus * 1.4;
+    });
+    const totalW = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * totalW;
+    for (let i = 0; i < items.length; i++) {
+      r -= weights[i];
+      if (r <= 0) return items[i];
+    }
+    return items[items.length - 1];
+  }
+
+  function getValidCandidates() {
+    const validCandidates = [];
+    state.activeStrings.forEach(s => {
+      for (let f = state.minFret; f <= state.maxFret; f++) {
+        const noteIdx = getNoteAt(s, f);
+        if (state.includeAccidentals || NATURAL_INDICES.includes(noteIdx)) {
+          validCandidates.push({ string: s, fret: f, noteIndex: noteIdx });
+        }
+      }
+    });
+    return validCandidates;
+  }
+
+  function nextQuestion() {
+    state.isTransitioning = false;
+    state.currentTarget = null;
+    state.currentRoot = null;
+    renderFretboard();
+    renderAnswerButtons();
+
+    if (state.mode === 'explore') {
+      promptEl.innerHTML = getLangPack().explorePrompt;
+      return;
+    }
+
+    if (state.mode === 'interval_map') {
+      return;
+    }
+
+    if (state.activeStrings.length === 0) {
+      promptEl.innerHTML = `<span style="color:var(--error)">${getLangPack().noStringErr}</span>`;
+      return;
+    }
+
+    const validCandidates = getValidCandidates();
+    if (validCandidates.length === 0) {
+      promptEl.innerHTML = `<span style="color:var(--error)">${getLangPack().noNoteErr}</span>`;
+      return;
+    }
+
+    if (state.mode === 'identify' || state.mode === 'locate') {
+      const basePool = validCandidates.filter(c => !(
+        validCandidates.length > 1 &&
+        state.currentTarget &&
+        c.string === state.currentTarget.string &&
+        c.fret === state.currentTarget.fret
+      ));
+      const pool = filterAvoidingRecentNotes(
+        basePool.length > 0 ? basePool : validCandidates,
+        item => item.noteIndex
+      );
+      const candidate = pickWeightedItem(
+        pool,
+        item => getErrorKey(state.mode, item)
+      );
+
+      state.currentTarget = candidate;
+      rememberNote(candidate.noteIndex);
+      state.startTime = performance.now();
+
+      if (state.mode === 'identify') {
+        setMarkerStyle(candidate.string, candidate.fret, 'target', '?');
+        playPluckedNote(candidate.string, candidate.fret);
+        promptEl.innerHTML = getLangPack().askNotePrompt(candidate.string + 1, candidate.fret);
+      } else {
+        const noteName = getNoteName(candidate.noteIndex);
+        const openNote = getNoteName(state.tuning[candidate.string]);
+        promptEl.innerHTML = getLangPack().touchNotePrompt(noteName, candidate.string + 1, openNote);
+      }
+    } else if (state.mode === 'interval_id') {
+      const validPairs = [];
+      validCandidates.forEach(r => {
+        validCandidates.forEach(t => {
+          const d = getSemitoneDiff(r.noteIndex, t.noteIndex);
+          const withinProx = !state.proximityOnly || Math.abs(r.fret - t.fret) <= 4;
+          if (d >= 1 && d <= 11 && withinProx && !(r.string === t.string && r.fret === t.fret)) {
+            validPairs.push({ root: r, target: t, semitones: d });
+          }
+        });
+      });
+
+      if (validPairs.length === 0) {
+        promptEl.innerHTML = `<span style="color:var(--error)">${getLangPack().widenIntervalErr}</span>`;
+        return;
+      }
+
+      const filteredPairs = filterAvoidingRecentNotes(validPairs, p => p.target.noteIndex);
+      const chosenPair = pickWeightedItem(filteredPairs, p => getErrorKey('interval_id', p));
+      const rootCand = chosenPair.root;
+      const targetCand = chosenPair.target;
+      const diff = chosenPair.semitones;
+      rememberNote(targetCand.noteIndex);
+
+      const ivObj = INTERVALS.find(i => i.semitones === diff) || { short: `${diff}st`, name: `${diff} demi-tons` };
+      state.currentRoot = rootCand;
+      state.currentTarget = { ...targetCand, semitones: diff, intervalShort: ivObj.short, intervalName: ivObj.name };
+      state.startTime = performance.now();
+
+      setMarkerStyle(rootCand.string, rootCand.fret, 'root', getLangPack().rootShort);
+      setMarkerStyle(targetCand.string, targetCand.fret, 'target', '?');
+      playPluckedNote(rootCand.string, rootCand.fret, 0.9);
+      setTimeout(() => playPluckedNote(targetCand.string, targetCand.fret, 1.25), 360);
+      promptEl.innerHTML = getLangPack().askIntervalPrompt(getNoteName(rootCand.noteIndex));
+    } else if (state.mode === 'interval_loc') {
+      const possiblePairs = [];
+      validCandidates.forEach(r => {
+        validCandidates.forEach(t => {
+          const diff = getSemitoneDiff(r.noteIndex, t.noteIndex);
+          const withinProx = !state.proximityOnly || Math.abs(r.fret - t.fret) <= 4;
+          if (diff >= 1 && diff <= 11 && withinProx) {
+            possiblePairs.push({ root: r, target: t, semitones: diff });
+          }
+        });
+      });
+
+      if (possiblePairs.length === 0) {
+        promptEl.innerHTML = `<span style="color:var(--error)">${getLangPack().widenIntervalErr}</span>`;
+        return;
+      }
+
+      const filteredLocPairs = filterAvoidingRecentNotes(possiblePairs, p => p.root.noteIndex);
+      const chosen = pickWeightedItem(filteredLocPairs, p => getErrorKey('interval_loc', p));
+      const ivObj = INTERVALS.find(i => i.semitones === chosen.semitones) || { short: `${chosen.semitones}st`, name: `${chosen.semitones} demi-tons` };
+
+      state.currentRoot = chosen.root;
+      state.currentTarget = {
+        semitones: chosen.semitones,
+        noteIndex: (chosen.root.noteIndex + chosen.semitones) % 12,
+        intervalShort: ivObj.short,
+        intervalName: ivObj.name
+      };
+      rememberNote(chosen.root.noteIndex);
+      state.startTime = performance.now();
+
+      setMarkerStyle(chosen.root.string, chosen.root.fret, 'root', getLangPack().rootShort);
+      playPluckedNote(chosen.root.string, chosen.root.fret, 1.0);
+      promptEl.innerHTML = getLangPack().touchIntervalPrompt(getIntervalDisplayName(chosen.semitones), ivObj.short, getNoteName(chosen.root.noteIndex));
+    }
+  }
+
+  function handleNoteGuess(guessedIdx, btnEl) {
+    if (state.isTransitioning || state.mode !== 'identify') return;
+
+    const target = state.currentTarget;
+    if (guessedIdx === target.noteIndex) {
+      state.isTransitioning = true;
+      const k = getErrorKey('identify', target);
+      decayErrorWeight(k);
+      recordSuccess(k);
+      btnEl.classList.add('correct');
+      setMarkerStyle(target.string, target.fret, 'correct', getNoteName(target.noteIndex));
+      playPluckedNote(target.string, target.fret);
+      setTimeout(nextQuestion, 600);
+    } else {
+      bumpErrorWeight(getErrorKey('identify', target));
+      bumpErrorWeight(`id:note:${guessedIdx}`);
+      recordFailure();
+      btnEl.classList.add('wrong');
+      setTimeout(() => btnEl.classList.remove('wrong'), 380);
+    }
+  }
+
+  function handleIntervalGuess(guessedSemitones, btnEl) {
+    if (state.isTransitioning || state.mode !== 'interval_id') return;
+
+    const target = state.currentTarget;
+    if (guessedSemitones === target.semitones) {
+      state.isTransitioning = true;
+      const k = getErrorKey('interval_id', target);
+      decayErrorWeight(k);
+      recordSuccess(k);
+      btnEl.classList.add('correct');
+      setMarkerStyle(target.string, target.fret, 'correct', target.intervalShort);
+      setTimeout(nextQuestion, 650);
+    } else {
+      bumpErrorWeight(getErrorKey('interval_id', target));
+      bumpErrorWeight(`iv_id:st${guessedSemitones}`);
+      recordFailure();
+      btnEl.classList.add('wrong');
+      setTimeout(() => btnEl.classList.remove('wrong'), 380);
+    }
+  }
+
+  function handleFretClick(s, f) {
+    if (state.isTransitioning) return;
+    if (s < 0 || s >= STRING_COUNT || f < state.minFret || f > state.maxFret) return;
+    if (!state.activeStrings.includes(s)) return;
+    playPluckedNote(s, f);
+
+    if (state.mode === 'interval_map') {
+      state.mapRoot = { string: s, fret: f };
+      renderFretboard();
+      return;
+    }
+
+    if (state.mode === 'locate') {
+      const target = state.currentTarget;
+      if (s !== target.string) return;
+
+      const clickedNote = getNoteAt(s, f);
+      if (clickedNote === target.noteIndex) {
+        state.isTransitioning = true;
+        const k = getErrorKey('locate', target);
+        decayErrorWeight(k);
+        recordSuccess(k);
+        setMarkerStyle(s, f, 'correct', getNoteName(clickedNote));
+        setTimeout(nextQuestion, 600);
+      } else {
+        bumpErrorWeight(getErrorKey('locate', target));
+        bumpErrorWeight(`loc:s${s}:n${clickedNote}`);
+        recordFailure();
+        setMarkerStyle(s, f, 'wrong', getNoteName(clickedNote));
+        setTimeout(() => {
+          setMarkerStyle(s, f, 'hidden');
+        }, 550);
+      }
+    } else if (state.mode === 'interval_loc') {
+      const clickedNote = getNoteAt(s, f);
+      const diff = getSemitoneDiff(state.currentRoot.noteIndex, clickedNote);
+
+      if (diff === state.currentTarget.semitones) {
+        state.isTransitioning = true;
+        const k = getErrorKey('interval_loc', state.currentTarget);
+        decayErrorWeight(k);
+        recordSuccess(k);
+        setMarkerStyle(s, f, 'correct', state.currentTarget.intervalShort);
+        setTimeout(nextQuestion, 650);
+      } else {
+        bumpErrorWeight(getErrorKey('interval_loc', state.currentTarget));
+        if (diff >= 1 && diff <= 11) {
+          bumpErrorWeight(`iv_loc:st${diff}`);
+        }
+        recordFailure();
+        const wrongIv = INTERVALS.find(i => i.semitones === diff);
+        const label = diff === 0 ? getLangPack().rootShort : (wrongIv ? wrongIv.short : `${diff}st`);
+        setMarkerStyle(s, f, 'wrong', label);
+        setTimeout(() => {
+          setMarkerStyle(s, f, 'hidden');
+        }, 550);
+      }
+    }
+  }
+
+  function recordSuccess(speedKey = null) {
+    const elapsed = (performance.now() - state.startTime) / 1000;
+    state.reactionTimes.push(elapsed);
+    if (speedKey) {
+      updateSpeedWeight(speedKey, elapsed);
+    }
+    state.score++;
+    state.total++;
+    state.streak++;
+    updateStatsUI();
+  }
+
+  function recordFailure() {
+    state.total++;
+    state.streak = 0;
+    updateStatsUI();
+  }
+
+  function updateStatsUI() {
+    document.getElementById('scoreDisplay').textContent = `${state.score} / ${state.total}`;
+    document.getElementById('streakDisplay').textContent = state.streak;
+    if (state.reactionTimes.length > 0) {
+      const avg = state.reactionTimes.reduce((a, b) => a + b, 0) / state.reactionTimes.length;
+      const pack = getLangPack();
+      document.getElementById('avgTimeDisplay').textContent = `${avg.toFixed(2)} ${pack.avgUnit}`;
+    } else {
+      document.getElementById('avgTimeDisplay').textContent = getLangPack().avgEmpty;
+    }
+  }
+
+  const controlsPanel = document.getElementById('controlsPanel');
+  const toggleSettingsBtn = document.getElementById('toggleSettingsBtn');
+  const landscapeMenuBtn = document.getElementById('landscapeMenuBtn');
+
+  function syncMenuButtons() {
+    const isCollapsed = controlsPanel.classList.contains('collapsed');
+    const pack = getLangPack();
+    const label = isCollapsed ? pack.settingsOpen : pack.settingsClose;
+    if (toggleSettingsBtn) toggleSettingsBtn.textContent = label;
+    if (landscapeMenuBtn) landscapeMenuBtn.textContent = label;
+  }
+
+  function toggleControlsPanel(forceCollapsed = null) {
+    if (typeof forceCollapsed === 'boolean') {
+      controlsPanel.classList.toggle('collapsed', forceCollapsed);
+    } else {
+      controlsPanel.classList.toggle('collapsed');
+    }
+    syncMenuButtons();
+  }
+
+  toggleSettingsBtn.addEventListener('click', () => toggleControlsPanel());
+  if (landscapeMenuBtn) {
+    landscapeMenuBtn.addEventListener('click', () => toggleControlsPanel());
+  }
+
+  let lastIsLandscape = window.matchMedia
+    ? window.matchMedia('(orientation: landscape)').matches
+    : window.innerWidth > window.innerHeight;
+
+  const checkOrientationFlip = () => {
+    const nowLandscape = window.matchMedia
+      ? window.matchMedia('(orientation: landscape)').matches
+      : window.innerWidth > window.innerHeight;
+    if (nowLandscape !== lastIsLandscape) {
+      lastIsLandscape = nowLandscape;
+      toggleControlsPanel(true);
+    }
+  };
+
+  window.addEventListener('orientationchange', () => setTimeout(checkOrientationFlip, 60));
+  window.addEventListener('resize', checkOrientationFlip);
+  syncMenuButtons();
+
+  document.getElementById('modeSelect').addEventListener('change', (e) => {
+    state.mode = e.target.value;
+    nextQuestion();
+  });
+
+  document.getElementById('tuningSelect').addEventListener('change', (e) => {
+    state.tuning = e.target.value.split(',').map(Number);
+    nextQuestion();
+  });
+
+  document.getElementById('minFret').addEventListener('change', (e) => {
+    let val = Math.max(0, Math.min(TOTAL_FRETS, parseInt(e.target.value) || 0));
+    if (val > state.maxFret) val = state.maxFret;
+    e.target.value = val;
+    state.minFret = val;
+    nextQuestion();
+  });
+
+  document.getElementById('maxFret').addEventListener('change', (e) => {
+    let val = Math.max(0, Math.min(TOTAL_FRETS, parseInt(e.target.value) || 12));
+    if (val < state.minFret) val = state.minFret;
+    e.target.value = val;
+    state.maxFret = val;
+    nextQuestion();
+  });
+
+  document.getElementById('includeAccidentals').addEventListener('change', (e) => {
+    state.includeAccidentals = e.target.checked;
+    nextQuestion();
+  });
+
+  document.getElementById('soundEnabled').addEventListener('change', (e) => {
+    state.soundEnabled = e.target.checked;
+    if (state.soundEnabled) {
+      ensureAudioContext();
+    }
+  });
+
+  document.getElementById('proximityOnly').addEventListener('change', (e) => {
+    state.proximityOnly = e.target.checked;
+    if (state.mode === 'interval_id' || state.mode === 'interval_loc') {
+      nextQuestion();
+    }
+  });
+
+  document.getElementById('notationSelect').addEventListener('change', (e) => {
+    state.notation = e.target.value;
+    nextQuestion();
+  });
+
+  document.querySelectorAll('#stringCheckboxes input').forEach(cb => {
+    cb.addEventListener('change', () => {
+      state.activeStrings = Array.from(document.querySelectorAll('#stringCheckboxes input:checked'))
+        .map(el => parseInt(el.value));
+      nextQuestion();
+    });
+  });
+
+  document.getElementById('resetStatsBtn').addEventListener('click', () => {
+    state.score = 0;
+    state.total = 0;
+    state.streak = 0;
+    state.reactionTimes = [];
+    state.errorWeights = {};
+    state.slowWeights = {};
+    state.recentNotes = [];
+    updateStatsUI();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (state.mode !== 'identify' || state.isTransitioning) return;
+    const keyMap = { 'c': 0, 'd': 2, 'e': 4, 'f': 5, 'g': 7, 'a': 9, 'b': 11 };
+    const k = e.key.toLowerCase();
+    if (k in keyMap) {
+      const btn = document.querySelector(`.note-btn[data-note-index="${keyMap[k]}"]`);
+      if (btn) handleNoteGuess(keyMap[k], btn);
+    }
+  });
+
+  document.getElementById('langSelect').addEventListener('change', (e) => {
+    state.lang = e.target.value;
+    applyLanguageToStaticUI();
+    nextQuestion();
+  });
+
+  applyLanguageToStaticUI();
+  nextQuestion();
+</script>
+</body>
+</html>
